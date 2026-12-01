@@ -1,4 +1,4 @@
-const CACHE_NAME = "cyrillic-33-pwa-v1";
+const CACHE_NAME = "cyrillic-33-pwa-v2";
 
 const PRECACHE_URLS = [
   "/",
@@ -69,11 +69,60 @@ self.addEventListener("message", (event) => {
   );
 });
 
-function isStaticAsset(pathname) {
+function isImmutableNextAsset(pathname) {
   return (
-    pathname.startsWith("/_next/static/") ||
-    /\.(?:js|css|png|svg|ico|webp|woff2?|webmanifest)$/i.test(pathname)
+    pathname.startsWith("/_next/static/") &&
+    /[.-][a-f0-9]{8,}\.(?:js|css)$/i.test(pathname)
   );
+}
+
+function isMediaOrManifestAsset(pathname) {
+  return /\.(?:png|svg|ico|webp|woff2?|webmanifest)$/i.test(pathname);
+}
+
+async function networkFirstWithCache(request, fallbackUrl) {
+  try {
+    const response = await fetch(request);
+    if (response && response.ok) {
+      const copy = response.clone();
+      const cache = await caches.open(CACHE_NAME);
+      await cache.put(request, copy);
+      if (fallbackUrl && new URL(request.url).pathname === fallbackUrl) {
+        await cache.put(fallbackUrl, response.clone());
+      }
+    }
+    return response;
+  } catch {
+    const cached = await caches.match(request);
+    if (cached) return cached;
+    if (fallbackUrl) {
+      const fallback = await caches.match(fallbackUrl);
+      if (fallback) return fallback;
+    }
+    return new Response("Offline", {
+      status: 503,
+      statusText: "Service Unavailable",
+      headers: { "Content-Type": "text/plain; charset=utf-8" },
+    });
+  }
+}
+
+async function cacheFirstWithNetwork(request) {
+  const cached = await caches.match(request);
+  if (cached) {
+    return cached;
+  }
+  try {
+    const response = await fetch(request);
+    if (response && response.ok) {
+      const copy = response.clone();
+      const cache = await caches.open(CACHE_NAME);
+      await cache.put(request, copy);
+    }
+    return response;
+  } catch {
+    return new Response("", { status: 504, statusText: "Gateway Timeout" });
+  }
 }
 
 self.addEventListener("fetch", (event) => {
@@ -89,64 +138,16 @@ self.addEventListener("fetch", (event) => {
 
   // Page navigations: network-first, falling back to cached page or root shell
   if (request.mode === "navigate") {
-    event.respondWith(
-      fetch(request)
-        .then((response) => {
-          if (response && response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => {
-              cache.put(request, copy);
-              if (url.pathname === "/") {
-                cache.put("/", copy.clone());
-              }
-            });
-          }
-          return response;
-        })
-        .catch(async () => {
-          const cached = await caches.match(request);
-          if (cached) return cached;
-          const rootShell = await caches.match("/");
-          if (rootShell) return rootShell;
-          return new Response("Offline", {
-            status: 503,
-            statusText: "Service Unavailable",
-            headers: { "Content-Type": "text/plain; charset=utf-8" },
-          });
-        })
-    );
+    event.respondWith(networkFirstWithCache(request, "/"));
     return;
   }
 
-  // Hashed Next.js bundles & static assets: cache-first
-  if (isStaticAsset(url.pathname)) {
-    event.respondWith(
-      caches.match(request).then((cached) => {
-        if (cached) {
-          return cached;
-        }
-        return fetch(request).then((response) => {
-          if (response && response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-          }
-          return response;
-        });
-      })
-    );
+  // Content-hashed Next.js static bundles & icons: cache-first
+  if (isImmutableNextAsset(url.pathname) || isMediaOrManifestAsset(url.pathname)) {
+    event.respondWith(cacheFirstWithNetwork(request));
     return;
   }
 
-  // Other same-origin GET requests: network-first with cache fallback
-  event.respondWith(
-    fetch(request)
-      .then((response) => {
-        if (response && response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-        }
-        return response;
-      })
-      .catch(() => caches.match(request))
-  );
+  // Unhashed assets (e.g., dev-mode /_next/static/css/app/layout.css) and RSC requests: network-first
+  event.respondWith(networkFirstWithCache(request));
 });
