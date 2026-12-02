@@ -467,9 +467,12 @@ export default function Home() {
               )}
             </div>
             <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-              Học Bảng Chữ Cái Tiếng Nga
+              PoraRu
             </h1>
-            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+            <p className="mt-1 text-sm font-medium text-indigo-700 dark:text-indigo-300">
+              Пора́ учи́ть ру́сский! — Đã đến lúc học tiếng Nga
+            </p>
+            <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
               Chạm vào bất kỳ đâu trên thẻ để phát âm tiếng Nga (ru-RU) và xem cách đọc Latinh.
             </p>
           </div>

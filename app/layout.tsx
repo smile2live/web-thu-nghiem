@@ -3,14 +3,14 @@ import "./globals.css";
 import { PwaRegister } from "./pwa-register";
 
 export const metadata: Metadata = {
-  title: "Học 33 Chữ Cái Tiếng Nga (Cyrillic)",
+  title: "PoraRu — Đã đến lúc học tiếng Nga",
   description:
-    "Ứng dụng học 33 chữ cái tiếng Nga (Cyrillic), phát âm ru-RU qua Web Speech API và trắc nghiệm nhanh, hỗ trợ cài đặt PWA dùng offline.",
+    "PoraRu — Ứng dụng tự học tiếng Nga tương tác với 33 chữ cái Cyrillic, phát âm ru-RU qua Web Speech API và trắc nghiệm nhanh, hỗ trợ cài đặt PWA học ngoại tuyến (Offline).",
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "Chữ Nga 33",
+    title: "PoraRu",
   },
   icons: {
     icon: [

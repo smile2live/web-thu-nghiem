@@ -1,4 +1,4 @@
-const CACHE_NAME = "cyrillic-33-pwa-v2";
+const CACHE_NAME = "poraru-pwa-v3";
 
 const PRECACHE_URLS = [
   "/",

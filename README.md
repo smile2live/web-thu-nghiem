@@ -1,36 +1,25 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PoraRu — Đã đến lúc học tiếng Nga
 
-## Getting Started
+**Пора́ учи́ть ру́сский!** — Ứng dụng web tự học tiếng Nga tương tác với bảng 33 chữ cái Cyrillic, phát âm `ru-RU` qua Web Speech API, trắc nghiệm nhanh và hỗ trợ cài đặt PWA để học ngoại tuyến (Offline).
 
-First, run the development server:
+## Tính năng chính
+
+- **Bảng 33 chữ cái Cyrillic**: Hiển thị chữ in hoa, chữ thường, cách đọc Latinh, gợi ý phát âm tiếng Việt và lọc theo nhóm (*Nguyên âm*, *Phụ âm*, *Dấu*).
+- **Trắc nghiệm nhanh**: 3 chế độ luyện tập nhận diện chữ cái và nghe phát âm, thống kê điểm số và chuỗi trả lời đúng.
+- **Tối ưu đa thiết bị**: Hỗ trợ thao tác chạm trên Mobile (thanh lọc cuộn ngang, thanh phát âm nhanh cố định cạnh dưới) và phím tắt Desktop (`←` / `→` chuyển chữ, `Space` phát âm lại).
+- **PWA Offline**: Cài đặt ra màn hình chính điện thoại/máy tính và hoạt động hoàn toàn khi mất kết nối mạng.
+
+## Chạy cục bộ
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Mở [http://localhost:3000](http://localhost:3000) trên trình duyệt.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Đóng gói Production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run build
+npm run start
+```

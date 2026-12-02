@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Học 33 Chữ Cái Tiếng Nga",
-    short_name: "Chữ Nga 33",
+    name: "PoraRu — Đã đến lúc học tiếng Nga",
+    short_name: "PoraRu",
     description:
-      "Ứng dụng học 33 chữ cái tiếng Nga (Cyrillic), phát âm ru-RU qua Web Speech API và trắc nghiệm nhanh, hỗ trợ dùng offline.",
+      "PoraRu — Ứng dụng tự học tiếng Nga tương tác với 33 chữ cái Cyrillic, phát âm ru-RU và trắc nghiệm nhanh, hỗ trợ học ngoại tuyến (Offline).",
     start_url: "/",
     scope: "/",
     display: "standalone",
