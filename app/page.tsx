@@ -10,6 +10,7 @@ import {
 } from "react";
 import { CheckIcon, SpeakerIcon } from "@/components/Icons";
 import { QuizTab } from "@/components/QuizTab";
+import { SentenceBuilderTab } from "@/components/SentenceBuilderTab";
 import { VocabFlashcardTab } from "@/components/VocabFlashcardTab";
 import {
   CATEGORY_META,
@@ -20,7 +21,7 @@ import {
 import { pickRussianVoice, stripStress } from "@/lib/speech";
 import { useLocalStorageValue } from "@/lib/storage";
 
-type ActiveTab = "alphabet" | "vocab" | "quiz";
+type ActiveTab = "alphabet" | "vocab" | "sentence" | "quiz";
 type CategoryFilter = "all" | "unmastered" | LetterCategory;
 
 interface BeforeInstallPromptEvent extends Event {
@@ -362,7 +363,7 @@ export default function Home() {
               Пора́ учи́ть ру́сский! — Đã đến lúc học tiếng Nga
             </p>
             <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
-              Học 33 chữ cái Kirin, 60 thẻ từ vựng &amp; ngữ pháp A1 và luyện nghe phản xạ.
+              Học 33 chữ cái Kirin, 60 thẻ từ vựng A1, ghép câu và luyện nghe phản xạ.
             </p>
           </div>
 
@@ -377,6 +378,7 @@ export default function Home() {
                 [
                   { key: "alphabet", label: "Bảng chữ cái (33)" },
                   { key: "vocab", label: "Từ vựng A1 (Flashcard 3D)" },
+                  { key: "sentence", label: "Ghép câu A1" },
                   { key: "quiz", label: "Trắc nghiệm nhanh" },
                 ] as const
               ).map((tab) => (
@@ -742,6 +744,14 @@ export default function Home() {
         {/* Vocab A1 Flashcard 3D Tab */}
         {activeTab === "vocab" && (
           <VocabFlashcardTab
+            onSpeakRussian={speakRussianText}
+            speakingKey={speakingKey}
+          />
+        )}
+
+        {/* Sentence Builder A1 Tab */}
+        {activeTab === "sentence" && (
+          <SentenceBuilderTab
             onSpeakRussian={speakRussianText}
             speakingKey={speakingKey}
           />
