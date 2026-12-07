@@ -7,9 +7,11 @@ import { VOCAB_A1 } from "@/data/vocabA1";
 import {
   createPoraruBackup,
   DEFAULT_STUDY_STREAK,
+  encodePoraruSyncCode,
   getEffectiveStreakCount,
   getLocalDateKey,
   restorePoraruBackup,
+  restorePoraruFromSyncCode,
   STORAGE_KEYS,
   StudyStreakData,
   useLocalStorageValue,
@@ -70,6 +72,11 @@ export function DashboardOverview({
 
   const clientToday = useClientTodayDate();
   const [showBackupPanel, setShowBackupPanel] = useState(false);
+  const [syncCodeInput, setSyncCodeInput] = useState("");
+  const [syncMessage, setSyncMessage] = useState<{
+    ok: boolean;
+    text: string;
+  } | null>(null);
   const [backupMessage, setBackupMessage] = useState<{
     ok: boolean;
     text: string;
@@ -159,6 +166,45 @@ export function DashboardOverview({
     }
   };
 
+  const handleCopySyncCode = async () => {
+    try {
+      const payload = createPoraruBackup();
+      const code = encodePoraruSyncCode(payload);
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(code);
+      } else {
+        const temp = document.createElement("textarea");
+        temp.value = code;
+        temp.setAttribute("readonly", "");
+        temp.style.position = "fixed";
+        temp.style.opacity = "0";
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        temp.remove();
+      }
+
+      setSyncMessage({
+        ok: true,
+        text: "Đã sao chép mã đồng bộ!",
+      });
+    } catch {
+      setSyncMessage({
+        ok: false,
+        text: "Không thể sao chép tự động vào Clipboard trên trình duyệt này.",
+      });
+    }
+  };
+
+  const handleApplySyncCode = () => {
+    const result = restorePoraruFromSyncCode(syncCodeInput);
+    setSyncMessage({ ok: result.ok, text: result.message });
+    if (result.ok) {
+      setSyncCodeInput("");
+    }
+  };
+
   const handleExportBackup = () => {
     const payload = createPoraruBackup();
     const json = JSON.stringify(payload, null, 2);
@@ -173,7 +219,7 @@ export function DashboardOverview({
     URL.revokeObjectURL(url);
     setBackupMessage({
       ok: true,
-      text: "Đã xuất tệp sao lưu tiến độ (.json).",
+      text: "Đã tải tệp sao lưu tiến độ (.json).",
     });
   };
 
@@ -227,6 +273,7 @@ export function DashboardOverview({
           type="button"
           onClick={() => {
             setShowBackupPanel((prev) => !prev);
+            setSyncMessage(null);
             setBackupMessage(null);
           }}
           aria-expanded={showBackupPanel}
@@ -247,46 +294,117 @@ export function DashboardOverview({
 
       {/* Backup / Restore Panel */}
       {showBackupPanel && (
-        <div className="mt-3.5 rounded-2xl border border-slate-200 bg-slate-50/90 p-3.5 dark:border-slate-700 dark:bg-slate-800/70">
-          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-            <p className="text-xs text-slate-600 dark:text-slate-300">
-              Xuất toàn bộ tiến độ (chữ cái, từ vựng, ghép câu, kỷ lục &amp; streak) ra tệp <code className="font-mono">.json</code> hoặc nhập lại khi đổi thiết bị.
-            </p>
-            <div className="flex shrink-0 flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={handleExportBackup}
-                className="rounded-xl bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-slate-700 active:scale-95 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-300 cursor-pointer touch-manipulation"
-              >
-                Xuất sao lưu (.json)
-              </button>
-              <button
-                type="button"
-                onClick={() => fileInputRef.current?.click()}
-                className="rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-100 active:scale-95 dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300 cursor-pointer touch-manipulation"
-              >
-                Khôi phục từ tệp
-              </button>
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept=".json,application/json"
-                onChange={handleImportFile}
-                className="hidden"
+        <div
+          role="region"
+          aria-label="Sao lưu và Khôi phục tiến độ"
+          className="mt-3.5 grid gap-3.5 rounded-2xl border border-slate-200 bg-slate-50/90 p-3.5 dark:border-slate-700 dark:bg-slate-800/70 md:grid-cols-2"
+        >
+          {/* Khu vực A: Đồng bộ nhanh qua văn bản (Sync Code) */}
+          <div className="flex flex-col justify-between gap-3 rounded-2xl border border-slate-200/90 bg-white p-3.5 dark:border-slate-700 dark:bg-slate-900">
+            <div className="space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                    Khu vực A • Đồng bộ nhanh (Sync Code)
+                  </h3>
+                  <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                    Sao chép/dán mã văn bản giữa điện thoại và máy tính.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleCopySyncCode}
+                  className="shrink-0 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-indigo-500 active:scale-95 cursor-pointer touch-manipulation"
+                >
+                  Sao chép mã đồng bộ
+                </button>
+              </div>
+
+              <textarea
+                rows={3}
+                value={syncCodeInput}
+                onChange={(e) => {
+                  setSyncCodeInput(e.target.value);
+                  if (syncMessage) setSyncMessage(null);
+                }}
+                placeholder="Dán mã đồng bộ từ thiết bị khác vào đây..."
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-xs text-slate-800 outline-none transition focus:border-indigo-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:bg-slate-950"
               />
             </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="min-h-[16px] flex-1">
+                {syncMessage && (
+                  <p
+                    className={`text-xs font-semibold ${
+                      syncMessage.ok
+                        ? "text-emerald-600 dark:text-emerald-400"
+                        : "text-rose-600 dark:text-rose-400"
+                    }`}
+                  >
+                    {syncMessage.text}
+                  </p>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={handleApplySyncCode}
+                className="shrink-0 rounded-xl border border-indigo-200 bg-indigo-50 px-3.5 py-2 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-100 active:scale-95 dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300 dark:hover:bg-indigo-900/60 cursor-pointer touch-manipulation"
+              >
+                Nạp mã đồng bộ
+              </button>
+            </div>
           </div>
-          {backupMessage && (
-            <p
-              className={`mt-2 text-xs font-semibold ${
-                backupMessage.ok
-                  ? "text-emerald-600 dark:text-emerald-400"
-                  : "text-rose-600 dark:text-rose-400"
-              }`}
-            >
-              {backupMessage.text}
-            </p>
-          )}
+
+          {/* Khu vực B: Lưu trữ tệp tin (Backup File) */}
+          <div className="flex flex-col justify-between gap-3 rounded-2xl border border-slate-200/90 bg-white p-3.5 dark:border-slate-700 dark:bg-slate-900">
+            <div>
+              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+                Khu vực B • Lưu trữ tệp tin (.json)
+              </h3>
+              <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                Tải xuống tệp <code className="font-mono">.json</code> để lưu trữ lâu dài hoặc chọn tệp sao lưu cũ để khôi phục toàn bộ chữ cái, từ vựng A1, câu ghép, chuỗi ngày học và kỷ lục trắc nghiệm.
+              </p>
+            </div>
+
+            <div className="space-y-2.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleExportBackup}
+                  className="flex-1 rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-slate-700 active:scale-95 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-300 cursor-pointer touch-manipulation"
+                >
+                  Tải tệp sao lưu (.json)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 active:scale-95 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 cursor-pointer touch-manipulation"
+                >
+                  Chọn tệp khôi phục (.json)
+                </button>
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept=".json,application/json"
+                  onChange={handleImportFile}
+                  className="hidden"
+                />
+              </div>
+
+              {backupMessage && (
+                <p
+                  className={`text-xs font-semibold ${
+                    backupMessage.ok
+                      ? "text-emerald-600 dark:text-emerald-400"
+                      : "text-rose-600 dark:text-rose-400"
+                  }`}
+                >
+                  {backupMessage.text}
+                </p>
+              )}
+            </div>
+          </div>
         </div>
       )}
 

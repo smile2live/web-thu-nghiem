@@ -263,6 +263,49 @@ export function restorePoraruBackup(rawJson: string): {
   }
 }
 
+export function encodePoraruSyncCode(payload: PoraruBackupPayload): string {
+  const json = JSON.stringify(payload);
+  return btoa(unescape(encodeURIComponent(json)));
+}
+
+export function restorePoraruFromSyncCode(rawCode: string): {
+  ok: boolean;
+  message: string;
+} {
+  const trimmed = rawCode.trim();
+  if (!trimmed) {
+    return {
+      ok: false,
+      message: "Vui lòng dán mã đồng bộ vào ô văn bản trước khi nạp.",
+    };
+  }
+
+  let decodedJson: string;
+  try {
+    decodedJson = decodeURIComponent(escape(atob(trimmed)));
+  } catch {
+    return {
+      ok: false,
+      message:
+        "Mã đồng bộ không đúng định dạng Base64 hoặc bị thiếu ký tự. Vui lòng sao chép lại đầy đủ.",
+    };
+  }
+
+  const result = restorePoraruBackup(decodedJson);
+  if (!result.ok) {
+    return {
+      ok: false,
+      message:
+        "Mã đồng bộ không chứa dữ liệu PoraRu hợp lệ. Vui lòng kiểm tra lại.",
+    };
+  }
+
+  return {
+    ok: true,
+    message: "Đã nạp mã đồng bộ và cập nhật toàn bộ tiến độ thành công!",
+  };
+}
+
 function subscribeStorage(key: string, callback: () => void) {
   const onStorage = (event: StorageEvent) => {
     if (event.key === null || event.key === key) {
