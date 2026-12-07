@@ -3,16 +3,23 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { VOCAB_A1, VOCAB_A1_TOPICS } from "@/data/vocabA1";
 import { stripStress } from "@/lib/speech";
-import { useLocalStorageValue } from "@/lib/storage";
+import {
+  recordStudyActivity,
+  STORAGE_KEYS,
+  useLocalStorageValue,
+} from "@/lib/storage";
 import { CheckIcon, FlipIcon, SpeakerIcon } from "./Icons";
+
+export type VocabTopicFilter = "all" | (typeof VOCAB_A1_TOPICS)[number];
+export type VocabMasteryFilter = "all" | "unmastered";
 
 interface VocabFlashcardTabProps {
   onSpeakRussian: (cleanText: string, speechKey: string) => void;
   speakingKey: string | null;
+  initialTopicFilter?: VocabTopicFilter;
+  initialMasteryFilter?: VocabMasteryFilter;
+  initialCardId?: number;
 }
-
-type TopicFilter = "all" | (typeof VOCAB_A1_TOPICS)[number];
-type MasteryFilter = "all" | "unmastered";
 
 const EMPTY_IDS: number[] = [];
 
@@ -30,14 +37,42 @@ function isEditableElement(target: EventTarget | null): boolean {
 export function VocabFlashcardTab({
   onSpeakRussian,
   speakingKey,
+  initialTopicFilter = "all",
+  initialMasteryFilter = "all",
+  initialCardId,
 }: VocabFlashcardTabProps) {
   const [masteredIds, setMasteredIds] = useLocalStorageValue<number[]>(
-    "poraru_vocab_a1_mastered",
+    STORAGE_KEYS.vocabMastered,
     EMPTY_IDS
   );
-  const [topicFilter, setTopicFilter] = useState<TopicFilter>("all");
-  const [masteryFilter, setMasteryFilter] = useState<MasteryFilter>("all");
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [topicFilter, setTopicFilter] =
+    useState<VocabTopicFilter>(initialTopicFilter);
+  const [masteryFilter, setMasteryFilter] =
+    useState<VocabMasteryFilter>(initialMasteryFilter);
+  const [currentIndex, setCurrentIndex] = useState(() => {
+    if (initialCardId === undefined) return 0;
+    const initialSet = new Set(
+      typeof window !== "undefined"
+        ? (() => {
+            try {
+              const raw = window.localStorage.getItem(STORAGE_KEYS.vocabMastered);
+              return raw ? (JSON.parse(raw) as number[]) : [];
+            } catch {
+              return [];
+            }
+          })()
+        : []
+    );
+    const list = VOCAB_A1.filter((card) => {
+      const matchesTopic =
+        initialTopicFilter === "all" || card.topic === initialTopicFilter;
+      const matchesMastery =
+        initialMasteryFilter === "all" || !initialSet.has(card.id);
+      return matchesTopic && matchesMastery;
+    });
+    const idx = list.findIndex((c) => c.id === initialCardId);
+    return idx >= 0 ? idx : 0;
+  });
   const [isFlipped, setIsFlipped] = useState(false);
   const [showResetConfirm, setShowResetConfirm] = useState(false);
 
@@ -76,13 +111,17 @@ export function VocabFlashcardTab({
 
   const toggleMastered = useCallback(
     (cardId: number) => {
+      const isAdding = !masteredSet.has(cardId);
       setMasteredIds((prev) =>
         prev.includes(cardId)
           ? prev.filter((id) => id !== cardId)
           : [...prev, cardId]
       );
+      if (isAdding) {
+        recordStudyActivity();
+      }
     },
-    [setMasteredIds]
+    [masteredSet, setMasteredIds]
   );
 
   useEffect(() => {

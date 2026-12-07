@@ -1,0 +1,376 @@
+"use client";
+
+import { ChangeEvent, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { RUSSIAN_ALPHABET } from "@/data/alphabet";
+import { SENTENCES_A1 } from "@/data/sentencesA1";
+import { VOCAB_A1 } from "@/data/vocabA1";
+import {
+  createPoraruBackup,
+  DEFAULT_STUDY_STREAK,
+  getEffectiveStreakCount,
+  getLocalDateKey,
+  restorePoraruBackup,
+  STORAGE_KEYS,
+  StudyStreakData,
+  useLocalStorageValue,
+} from "@/lib/storage";
+import { SettingsIcon, SparklesIcon } from "./Icons";
+
+export type DashboardTabTarget = "alphabet" | "vocab" | "sentence";
+
+export interface SmartReviewAction {
+  target: DashboardTabTarget;
+  mode: "unmastered" | "random";
+  itemId: number;
+}
+
+interface DashboardOverviewProps {
+  activeTab: "alphabet" | "vocab" | "sentence" | "quiz";
+  onSelectTab: (tab: DashboardTabTarget) => void;
+  onSmartReview: (action: SmartReviewAction) => void;
+}
+
+const EMPTY_IDS: number[] = [];
+const emptySubscribe = () => () => {};
+
+function useClientTodayDate(): Date | null {
+  const dateKey = useSyncExternalStore(
+    emptySubscribe,
+    () => getLocalDateKey(new Date()),
+    () => ""
+  );
+  return useMemo(() => {
+    if (!dateKey) return null;
+    const [y, m, d] = dateKey.split("-").map(Number);
+    return new Date(y, m - 1, d);
+  }, [dateKey]);
+}
+
+export function DashboardOverview({
+  activeTab,
+  onSelectTab,
+  onSmartReview,
+}: DashboardOverviewProps) {
+  const [alphaIds] = useLocalStorageValue<number[]>(
+    STORAGE_KEYS.alphabetMastered,
+    EMPTY_IDS
+  );
+  const [vocabIds] = useLocalStorageValue<number[]>(
+    STORAGE_KEYS.vocabMastered,
+    EMPTY_IDS
+  );
+  const [sentenceIds] = useLocalStorageValue<number[]>(
+    STORAGE_KEYS.sentencesMastered,
+    EMPTY_IDS
+  );
+  const [streakData] = useLocalStorageValue<StudyStreakData>(
+    STORAGE_KEYS.studyStreak,
+    DEFAULT_STUDY_STREAK
+  );
+
+  const clientToday = useClientTodayDate();
+  const [showBackupPanel, setShowBackupPanel] = useState(false);
+  const [backupMessage, setBackupMessage] = useState<{
+    ok: boolean;
+    text: string;
+  } | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  const alphaSet = useMemo(() => new Set(alphaIds), [alphaIds]);
+  const vocabSet = useMemo(() => new Set(vocabIds), [vocabIds]);
+  const sentenceSet = useMemo(() => new Set(sentenceIds), [sentenceIds]);
+
+  const alphaCount = useMemo(
+    () => RUSSIAN_ALPHABET.filter((l) => alphaSet.has(l.id)).length,
+    [alphaSet]
+  );
+  const vocabCount = useMemo(
+    () => VOCAB_A1.filter((v) => vocabSet.has(v.id)).length,
+    [vocabSet]
+  );
+  const sentenceCount = useMemo(
+    () => SENTENCES_A1.filter((s) => sentenceSet.has(s.id)).length,
+    [sentenceSet]
+  );
+
+  const totalItems =
+    RUSSIAN_ALPHABET.length + VOCAB_A1.length + SENTENCES_A1.length; // 123
+  const totalMastered = alphaCount + vocabCount + sentenceCount;
+  const remainingCount = totalItems - totalMastered;
+  const totalPercent = Math.round((totalMastered / totalItems) * 100);
+
+  const streakDays = useMemo(() => {
+    if (!clientToday) return 0;
+    return getEffectiveStreakCount(streakData, clientToday);
+  }, [clientToday, streakData]);
+
+  const handleSmartReviewClick = () => {
+    const firstUnmasteredLetter = RUSSIAN_ALPHABET.find(
+      (l) => !alphaSet.has(l.id)
+    );
+    if (firstUnmasteredLetter) {
+      onSmartReview({
+        target: "alphabet",
+        mode: "unmastered",
+        itemId: firstUnmasteredLetter.id,
+      });
+      return;
+    }
+
+    const firstUnmasteredVocab = VOCAB_A1.find((v) => !vocabSet.has(v.id));
+    if (firstUnmasteredVocab) {
+      onSmartReview({
+        target: "vocab",
+        mode: "unmastered",
+        itemId: firstUnmasteredVocab.id,
+      });
+      return;
+    }
+
+    const firstUnmasteredSentence = SENTENCES_A1.find(
+      (s) => !sentenceSet.has(s.id)
+    );
+    if (firstUnmasteredSentence) {
+      onSmartReview({
+        target: "sentence",
+        mode: "unmastered",
+        itemId: firstUnmasteredSentence.id,
+      });
+      return;
+    }
+
+    // 100% mastered: random review across Vocab A1 or Sentence Builder
+    if (Math.random() < 0.5) {
+      const randomCard =
+        VOCAB_A1[Math.floor(Math.random() * VOCAB_A1.length)];
+      onSmartReview({
+        target: "vocab",
+        mode: "random",
+        itemId: randomCard.id,
+      });
+    } else {
+      const randomSentence =
+        SENTENCES_A1[Math.floor(Math.random() * SENTENCES_A1.length)];
+      onSmartReview({
+        target: "sentence",
+        mode: "random",
+        itemId: randomSentence.id,
+      });
+    }
+  };
+
+  const handleExportBackup = () => {
+    const payload = createPoraruBackup();
+    const json = JSON.stringify(payload, null, 2);
+    const blob = new Blob([json], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `poraru-backup-${getLocalDateKey()}.json`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    setBackupMessage({
+      ok: true,
+      text: "Đã xuất tệp sao lưu tiến độ (.json).",
+    });
+  };
+
+  const handleImportFile = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const result = restorePoraruBackup(text);
+      setBackupMessage({ ok: result.ok, text: result.message });
+    } catch {
+      setBackupMessage({
+        ok: false,
+        text: "Không thể đọc tệp đã chọn.",
+      });
+    } finally {
+      event.target.value = "";
+    }
+  };
+
+  return (
+    <section
+      aria-label="Bảng điều khiển Tổng quan A1"
+      className="mb-5 rounded-3xl border border-slate-200/90 bg-white/95 p-4 shadow-sm backdrop-blur dark:border-slate-800 dark:bg-slate-900/95 sm:mb-6 sm:p-5"
+    >
+      {/* Top Row: Title + Streak + Backup/Restore Toggle */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <h2 className="text-sm font-bold tracking-tight text-slate-900 dark:text-white sm:text-base">
+            Tổng tiến độ trình độ A1 (ТЭУ):{" "}
+            <span className="text-indigo-600 dark:text-indigo-400">
+              {totalMastered} / {totalItems} mục ({totalPercent}%)
+            </span>
+          </h2>
+          <span
+            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+              streakDays > 0
+                ? "bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300"
+                : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400"
+            }`}
+            title="Chuỗi ngày học liên tiếp"
+          >
+            <span aria-hidden="true">🔥</span>
+            {streakDays > 0
+              ? `${streakDays} ngày liên tiếp`
+              : "0 ngày liên tiếp"}
+          </span>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => {
+            setShowBackupPanel((prev) => !prev);
+            setBackupMessage(null);
+          }}
+          aria-expanded={showBackupPanel}
+          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 active:scale-95 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 cursor-pointer touch-manipulation"
+        >
+          <SettingsIcon className="h-3.5 w-3.5" />
+          Sao lưu / Khôi phục
+        </button>
+      </div>
+
+      {/* Overall A1 Progress Bar */}
+      <div className="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+        <div
+          className="h-full rounded-full bg-gradient-to-r from-indigo-500 via-violet-500 to-emerald-500 transition-all duration-500"
+          style={{ width: `${totalPercent}%` }}
+        />
+      </div>
+
+      {/* Backup / Restore Panel */}
+      {showBackupPanel && (
+        <div className="mt-3.5 rounded-2xl border border-slate-200 bg-slate-50/90 p-3.5 dark:border-slate-700 dark:bg-slate-800/70">
+          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+            <p className="text-xs text-slate-600 dark:text-slate-300">
+              Xuất toàn bộ tiến độ (chữ cái, từ vựng, ghép câu, kỷ lục &amp; streak) ra tệp <code className="font-mono">.json</code> hoặc nhập lại khi đổi thiết bị.
+            </p>
+            <div className="flex shrink-0 flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={handleExportBackup}
+                className="rounded-xl bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-slate-700 active:scale-95 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-300 cursor-pointer touch-manipulation"
+              >
+                Xuất sao lưu (.json)
+              </button>
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                className="rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-100 active:scale-95 dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300 cursor-pointer touch-manipulation"
+              >
+                Khôi phục từ tệp
+              </button>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept=".json,application/json"
+                onChange={handleImportFile}
+                className="hidden"
+              />
+            </div>
+          </div>
+          {backupMessage && (
+            <p
+              className={`mt-2 text-xs font-semibold ${
+                backupMessage.ok
+                  ? "text-emerald-600 dark:text-emerald-400"
+                  : "text-rose-600 dark:text-rose-400"
+              }`}
+            >
+              {backupMessage.text}
+            </p>
+          )}
+        </div>
+      )}
+
+      {/* Bottom Row: 3 Compact Stat Cards + 1-Tap Smart Review CTA */}
+      <div className="mt-4 grid gap-3 lg:grid-cols-[1fr_auto] lg:items-stretch">
+        <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
+          {(
+            [
+              {
+                key: "alphabet",
+                label: "Chữ cái",
+                done: alphaCount,
+                total: RUSSIAN_ALPHABET.length,
+                accent: "text-indigo-600 dark:text-indigo-400",
+              },
+              {
+                key: "vocab",
+                label: "Từ vựng A1",
+                done: vocabCount,
+                total: VOCAB_A1.length,
+                accent: "text-sky-600 dark:text-sky-400",
+              },
+              {
+                key: "sentence",
+                label: "Ghép câu A1",
+                done: sentenceCount,
+                total: SENTENCES_A1.length,
+                accent: "text-emerald-600 dark:text-emerald-400",
+              },
+            ] as const
+          ).map((stat) => {
+            const isCurrent = activeTab === stat.key;
+            return (
+              <button
+                key={stat.key}
+                type="button"
+                onClick={() => onSelectTab(stat.key)}
+                className={`flex flex-col justify-between rounded-2xl border px-3 py-2.5 text-left transition active:scale-95 sm:px-4 sm:py-3 cursor-pointer touch-manipulation ${
+                  isCurrent
+                    ? "border-indigo-300 bg-indigo-50/50 dark:border-indigo-700 dark:bg-indigo-950/30"
+                    : "border-slate-200 bg-slate-50/70 hover:border-slate-300 hover:bg-white dark:border-slate-800 dark:bg-slate-800/50 dark:hover:border-slate-700"
+                }`}
+              >
+                <span className="truncate text-[11px] font-semibold text-slate-500 dark:text-slate-400 sm:text-xs">
+                  {stat.label}
+                </span>
+                <span
+                  className={`mt-0.5 text-base font-extrabold tracking-tight sm:text-lg ${stat.accent}`}
+                >
+                  {stat.done}{" "}
+                  <span className="text-xs font-medium text-slate-400 dark:text-slate-500">
+                    / {stat.total}
+                  </span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Smart Review CTA */}
+        <button
+          type="button"
+          onClick={handleSmartReviewClick}
+          className={`flex items-center justify-center gap-2.5 rounded-2xl px-4 py-3 text-sm font-bold text-white shadow-sm transition active:scale-95 cursor-pointer touch-manipulation ${
+            remainingCount === 0
+              ? "bg-emerald-600 hover:bg-emerald-500"
+              : "bg-indigo-600 hover:bg-indigo-500"
+          }`}
+        >
+          <SparklesIcon className="h-4 w-4 shrink-0" />
+          <span className="text-left leading-tight">
+            {remainingCount > 0 ? (
+              <>
+                <span className="block">Ôn tập nhanh mục chưa thuộc</span>
+                <span className="block text-[11px] font-medium text-indigo-100">
+                  Còn {remainingCount} mục chưa thuộc
+                </span>
+              </>
+            ) : (
+              <span>Chúc mừng! Đã hoàn thành A1 — Ôn tập ngẫu nhiên</span>
+            )}
+          </span>
+        </button>
+      </div>
+    </section>
+  );
+}

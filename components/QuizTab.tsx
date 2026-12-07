@@ -4,7 +4,11 @@ import { useCallback, useState } from "react";
 import { RUSSIAN_ALPHABET, RussianLetter } from "@/data/alphabet";
 import { VOCAB_A1, RussianVocabCard } from "@/data/vocabA1";
 import { stripStress } from "@/lib/speech";
-import { useLocalStorageValue } from "@/lib/storage";
+import {
+  recordStudyActivity,
+  STORAGE_KEYS,
+  useLocalStorageValue,
+} from "@/lib/storage";
 import { SpeakerIcon } from "./Icons";
 
 export type QuizModeKey =
@@ -94,7 +98,7 @@ export function QuizTab({
   initialMode = "cyrillic-recognition",
 }: QuizTabProps) {
   const [bestScores, setBestScores] = useLocalStorageValue<BestScores>(
-    "poraru_quiz_best_scores",
+    STORAGE_KEYS.quizBestScores,
     DEFAULT_BEST_SCORES
   );
   const [quizMode, setQuizMode] = useState<QuizModeKey>(initialMode);
@@ -157,6 +161,7 @@ export function QuizTab({
     setTotalAnswered((prev) => prev + 1);
 
     const isRight = optionId === quizQuestion.target.id;
+    recordStudyActivity();
     if (isRight) {
       const nextScore = score + 1;
       setScore(nextScore);

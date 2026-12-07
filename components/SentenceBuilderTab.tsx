@@ -8,16 +8,23 @@ import {
   SentenceLevel,
 } from "@/data/sentencesA1";
 import { stripStress } from "@/lib/speech";
-import { useLocalStorageValue } from "@/lib/storage";
+import {
+  recordStudyActivity,
+  STORAGE_KEYS,
+  useLocalStorageValue,
+} from "@/lib/storage";
 import { CheckIcon, SpeakerIcon } from "./Icons";
+
+export type SentenceLevelFilter = "all" | SentenceLevel;
+export type SentenceStatusFilter = "all" | "unmastered";
 
 interface SentenceBuilderTabProps {
   onSpeakRussian: (cleanText: string, speechKey: string) => void;
   speakingKey: string | null;
+  initialLevelFilter?: SentenceLevelFilter;
+  initialStatusFilter?: SentenceStatusFilter;
+  initialExerciseId?: number;
 }
-
-type LevelFilter = "all" | SentenceLevel;
-type StatusFilter = "all" | "unmastered";
 
 interface TokenItem {
   uid: string;
@@ -70,23 +77,59 @@ function isEditableElement(target: EventTarget | null): boolean {
 export function SentenceBuilderTab({
   onSpeakRussian,
   speakingKey,
+  initialLevelFilter = "all",
+  initialStatusFilter = "all",
+  initialExerciseId,
 }: SentenceBuilderTabProps) {
   const [masteredIds, setMasteredIds] = useLocalStorageValue<number[]>(
-    "poraru_sentences_a1_mastered",
+    STORAGE_KEYS.sentencesMastered,
     EMPTY_IDS
   );
-  const [levelFilter, setLevelFilter] = useState<LevelFilter>("all");
-  const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [levelFilter, setLevelFilter] =
+    useState<SentenceLevelFilter>(initialLevelFilter);
+  const [statusFilter, setStatusFilter] =
+    useState<SentenceStatusFilter>(initialStatusFilter);
+  const [currentIndex, setCurrentIndex] = useState(() => {
+    if (initialExerciseId === undefined) return 0;
+    const initialSet = new Set(
+      typeof window !== "undefined"
+        ? (() => {
+            try {
+              const raw = window.localStorage.getItem(
+                STORAGE_KEYS.sentencesMastered
+              );
+              return raw ? (JSON.parse(raw) as number[]) : [];
+            } catch {
+              return [];
+            }
+          })()
+        : []
+    );
+    const list = SENTENCES_A1.filter((ex) => {
+      const matchesLevel =
+        initialLevelFilter === "all" || ex.level === initialLevelFilter;
+      const matchesStatus =
+        initialStatusFilter === "all" || !initialSet.has(ex.id);
+      return matchesLevel && matchesStatus;
+    });
+    const idx = list.findIndex((ex) => ex.id === initialExerciseId);
+    return idx >= 0 ? idx : 0;
+  });
   const [showResetConfirm, setShowResetConfirm] = useState(false);
 
   const [bankState, setBankState] = useState<{
     exerciseId: number;
     tokens: TokenItem[];
-  }>(() => ({
-    exerciseId: SENTENCES_A1[0].id,
-    tokens: shuffleTokens(SENTENCES_A1[0]),
-  }));
+  }>(() => {
+    const startExercise =
+      (initialExerciseId !== undefined
+        ? SENTENCES_A1.find((ex) => ex.id === initialExerciseId)
+        : undefined) ?? SENTENCES_A1[0];
+    return {
+      exerciseId: startExercise.id,
+      tokens: shuffleTokens(startExercise),
+    };
+  });
 
   const [selectedUids, setSelectedUids] = useState<string[]>([]);
   const [feedback, setFeedback] = useState<CheckFeedback | null>(null);
@@ -232,9 +275,13 @@ export function SentenceBuilderTab({
         firstMismatchIndex: null,
         revealedAnswer: false,
       });
+      const isNewMastered = !masteredSet.has(currentExercise.id);
       setMasteredIds((prev) =>
         prev.includes(currentExercise.id) ? prev : [...prev, currentExercise.id]
       );
+      if (isNewMastered) {
+        recordStudyActivity();
+      }
       onSpeakRussian(
         stripStress(expected.join(" ")),
         `sentence-correct-${currentExercise.id}`

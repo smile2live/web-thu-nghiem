@@ -9,9 +9,21 @@ import {
   useSyncExternalStore,
 } from "react";
 import { CheckIcon, SpeakerIcon } from "@/components/Icons";
+import {
+  DashboardOverview,
+  SmartReviewAction,
+} from "@/components/DashboardOverview";
 import { QuizTab } from "@/components/QuizTab";
-import { SentenceBuilderTab } from "@/components/SentenceBuilderTab";
-import { VocabFlashcardTab } from "@/components/VocabFlashcardTab";
+import {
+  SentenceBuilderTab,
+  SentenceLevelFilter,
+  SentenceStatusFilter,
+} from "@/components/SentenceBuilderTab";
+import {
+  VocabFlashcardTab,
+  VocabMasteryFilter,
+  VocabTopicFilter,
+} from "@/components/VocabFlashcardTab";
 import {
   CATEGORY_META,
   LetterCategory,
@@ -19,7 +31,11 @@ import {
   RussianLetter,
 } from "@/data/alphabet";
 import { pickRussianVoice, stripStress } from "@/lib/speech";
-import { useLocalStorageValue } from "@/lib/storage";
+import {
+  recordStudyActivity,
+  STORAGE_KEYS,
+  useLocalStorageValue,
+} from "@/lib/storage";
 
 type ActiveTab = "alphabet" | "vocab" | "sentence" | "quiz";
 type CategoryFilter = "all" | "unmastered" | LetterCategory;
@@ -87,7 +103,29 @@ export default function Home() {
 
   const [masteredLetterIds, setMasteredLetterIds] = useLocalStorageValue<
     number[]
-  >("poraru_alphabet_mastered", EMPTY_IDS);
+  >(STORAGE_KEYS.alphabetMastered, EMPTY_IDS);
+
+  const [vocabLaunch, setVocabLaunch] = useState<{
+    session: number;
+    topicFilter: VocabTopicFilter;
+    masteryFilter: VocabMasteryFilter;
+    cardId?: number;
+  }>({
+    session: 0,
+    topicFilter: "all",
+    masteryFilter: "all",
+  });
+
+  const [sentenceLaunch, setSentenceLaunch] = useState<{
+    session: number;
+    levelFilter: SentenceLevelFilter;
+    statusFilter: SentenceStatusFilter;
+    exerciseId?: number;
+  }>({
+    session: 0,
+    levelFilter: "all",
+    statusFilter: "all",
+  });
 
   const isSpeechSupported = useSpeechSupported();
   const isOnline = useOnlineStatus();
@@ -220,14 +258,57 @@ export default function Home() {
 
   const toggleMasteredLetter = useCallback(
     (letterId: number) => {
+      const isAdding = !masteredLetterSet.has(letterId);
       setMasteredLetterIds((prev) =>
         prev.includes(letterId)
           ? prev.filter((id) => id !== letterId)
           : [...prev, letterId]
       );
+      if (isAdding) {
+        recordStudyActivity();
+      }
     },
-    [setMasteredLetterIds]
+    [masteredLetterSet, setMasteredLetterIds]
   );
+
+  const handleSmartReview = useCallback((action: SmartReviewAction) => {
+    if (action.target === "alphabet") {
+      setActiveTab("alphabet");
+      setCategoryFilter("unmastered");
+      setSearchQuery("");
+      const targetLetter = RUSSIAN_ALPHABET.find((l) => l.id === action.itemId);
+      if (targetLetter) {
+        setSelectedLetter(targetLetter);
+      }
+      requestAnimationFrame(() => {
+        cardRefs.current.get(action.itemId)?.scrollIntoView({
+          block: "center",
+          behavior: "smooth",
+        });
+      });
+      return;
+    }
+
+    setShowStickyBar(false);
+    if (action.target === "vocab") {
+      setVocabLaunch((prev) => ({
+        session: prev.session + 1,
+        topicFilter: "all",
+        masteryFilter: action.mode === "unmastered" ? "unmastered" : "all",
+        cardId: action.itemId,
+      }));
+      setActiveTab("vocab");
+      return;
+    }
+
+    setSentenceLaunch((prev) => ({
+      session: prev.session + 1,
+      levelFilter: "all",
+      statusFilter: action.mode === "unmastered" ? "unmastered" : "all",
+      exerciseId: action.itemId,
+    }));
+    setActiveTab("sentence");
+  }, []);
 
   const filteredLetters = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -329,7 +410,7 @@ export default function Home() {
     <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-100 text-slate-900 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 dark:text-slate-100">
       <div className="mx-auto max-w-6xl px-4 pb-28 pt-6 sm:px-6 sm:py-8 lg:px-8">
         {/* Header */}
-        <header className="mb-6 flex flex-col gap-5 rounded-3xl border border-slate-200/80 bg-white/90 p-5 shadow-sm backdrop-blur dark:border-slate-800 dark:bg-slate-900/90 sm:mb-8 sm:p-6 lg:flex-row lg:items-center lg:justify-between">
+        <header className="mb-5 flex flex-col gap-4 rounded-3xl border border-slate-200/80 bg-white/90 p-5 shadow-sm backdrop-blur dark:border-slate-800 dark:bg-slate-900/90 sm:mb-6 sm:flex-row sm:items-center sm:justify-between sm:p-6">
           <div>
             <div className="mb-2 flex flex-wrap items-center gap-2">
               <div className="inline-flex items-center gap-2 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300">
@@ -367,68 +448,81 @@ export default function Home() {
             </p>
           </div>
 
-          {/* Tab Switcher + Speech Rate */}
-          <div className="flex flex-col items-stretch gap-3 lg:items-end">
-            <div
-              role="tablist"
-              aria-label="Chế độ học"
-              className="no-scrollbar flex flex-nowrap gap-1 overflow-x-auto rounded-2xl bg-slate-100 p-1.5 dark:bg-slate-800 sm:inline-flex"
-            >
-              {(
-                [
-                  { key: "alphabet", label: "Bảng chữ cái (33)" },
-                  { key: "vocab", label: "Từ vựng A1 (Flashcard 3D)" },
-                  { key: "sentence", label: "Ghép câu A1" },
-                  { key: "quiz", label: "Trắc nghiệm nhanh" },
-                ] as const
-              ).map((tab) => (
+          {/* Speech Rate */}
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 sm:justify-end">
+            <span>Tốc độ đọc:</span>
+            <div className="flex items-center gap-1.5">
+              {[
+                { label: "Chậm", value: 0.7 },
+                { label: "Chuẩn", value: 0.9 },
+                { label: "Nhanh", value: 1.15 },
+              ].map((rate) => (
                 <button
-                  key={tab.key}
+                  key={rate.value}
                   type="button"
-                  role="tab"
-                  aria-selected={activeTab === tab.key}
-                  onClick={() => {
-                    setActiveTab(tab.key);
-                    if (tab.key !== "alphabet") {
-                      setShowStickyBar(false);
-                    }
-                  }}
-                  className={`shrink-0 whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-semibold transition-all active:scale-95 sm:px-4 sm:text-sm cursor-pointer touch-manipulation ${
-                    activeTab === tab.key
-                      ? "bg-white text-indigo-600 shadow-sm dark:bg-slate-950 dark:text-indigo-400"
-                      : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200"
+                  onClick={() => setSpeechRate(rate.value)}
+                  className={`rounded-lg px-2.5 py-1 font-medium transition active:scale-95 cursor-pointer touch-manipulation ${
+                    speechRate === rate.value
+                      ? "bg-indigo-600 text-white"
+                      : "bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
                   }`}
                 >
-                  {tab.label}
+                  {rate.label}
                 </button>
               ))}
             </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 lg:justify-end">
-              <span>Tốc độ đọc:</span>
-              <div className="flex items-center gap-1.5">
-                {[
-                  { label: "Chậm", value: 0.7 },
-                  { label: "Chuẩn", value: 0.9 },
-                  { label: "Nhanh", value: 1.15 },
-                ].map((rate) => (
-                  <button
-                    key={rate.value}
-                    type="button"
-                    onClick={() => setSpeechRate(rate.value)}
-                    className={`rounded-lg px-2.5 py-1 font-medium transition active:scale-95 cursor-pointer touch-manipulation ${
-                      speechRate === rate.value
-                        ? "bg-indigo-600 text-white"
-                        : "bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
-                    }`}
-                  >
-                    {rate.label}
-                  </button>
-                ))}
-              </div>
-            </div>
           </div>
         </header>
+
+        {/* A1 Overview Dashboard (above Tab Switcher) */}
+        <DashboardOverview
+          activeTab={activeTab}
+          onSelectTab={(tab) => {
+            setActiveTab(tab);
+            if (tab !== "alphabet") {
+              setShowStickyBar(false);
+            }
+          }}
+          onSmartReview={handleSmartReview}
+        />
+
+        {/* Tab Switcher */}
+        <nav aria-label="Điều hướng chế độ học" className="mb-6">
+          <div
+            role="tablist"
+            aria-label="Chế độ học"
+            className="no-scrollbar flex flex-nowrap gap-1.5 overflow-x-auto rounded-2xl border border-slate-200/80 bg-slate-100 p-1.5 shadow-xs dark:border-slate-800 dark:bg-slate-800/90"
+          >
+            {(
+              [
+                { key: "alphabet", label: "Bảng chữ cái (33)" },
+                { key: "vocab", label: "Từ vựng A1 (Flashcard 3D)" },
+                { key: "sentence", label: "Ghép câu A1" },
+                { key: "quiz", label: "Trắc nghiệm nhanh" },
+              ] as const
+            ).map((tab) => (
+              <button
+                key={tab.key}
+                type="button"
+                role="tab"
+                aria-selected={activeTab === tab.key}
+                onClick={() => {
+                  setActiveTab(tab.key);
+                  if (tab.key !== "alphabet") {
+                    setShowStickyBar(false);
+                  }
+                }}
+                className={`flex-1 shrink-0 whitespace-nowrap rounded-xl px-3.5 py-2.5 text-xs font-semibold transition-all active:scale-95 sm:px-4 sm:text-sm cursor-pointer touch-manipulation ${
+                  activeTab === tab.key
+                    ? "bg-white text-indigo-600 shadow-sm dark:bg-slate-950 dark:text-indigo-400"
+                    : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200"
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        </nav>
 
         {(!isSpeechSupported || ttsError) && (
           <div className="mb-6 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-300">
@@ -744,16 +838,24 @@ export default function Home() {
         {/* Vocab A1 Flashcard 3D Tab */}
         {activeTab === "vocab" && (
           <VocabFlashcardTab
+            key={vocabLaunch.session}
             onSpeakRussian={speakRussianText}
             speakingKey={speakingKey}
+            initialTopicFilter={vocabLaunch.topicFilter}
+            initialMasteryFilter={vocabLaunch.masteryFilter}
+            initialCardId={vocabLaunch.cardId}
           />
         )}
 
         {/* Sentence Builder A1 Tab */}
         {activeTab === "sentence" && (
           <SentenceBuilderTab
+            key={sentenceLaunch.session}
             onSpeakRussian={speakRussianText}
             speakingKey={speakingKey}
+            initialLevelFilter={sentenceLaunch.levelFilter}
+            initialStatusFilter={sentenceLaunch.statusFilter}
+            initialExerciseId={sentenceLaunch.exerciseId}
           />
         )}
 
