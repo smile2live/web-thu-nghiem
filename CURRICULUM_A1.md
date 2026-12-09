@@ -10,19 +10,14 @@
 - Phông viết tay tiếng Nga cục bộ: `MarckScript-Cyrillic.woff2` và `MarckScript-Latin.woff2` lưu tại `public/fonts/`, khai báo qua `@font-face` (`font-family: "RussianHandwriting"`) trong `app/globals.css`.
 - Không sử dụng font CDN bên ngoài, đảm bảo tuân thủ tuyệt đối `Content-Security-Policy: font-src 'self' data:` và hoạt động 100% khi PWA Offline.
 
-### 1.2. Hệ thống 3 mặt chữ & Chỉ dẫn Vector trực quan trên Vở ô ly 65°
+### 1.2. Hệ thống 3 mặt chữ & Bộ 33 Vector SVG Thư pháp Про́писи (`/images/propisi/`)
 1. **Chữ in thẳng (Sans-serif):** Biển báo, giao diện web, sách giáo khoa cơ bản.
 2. **Chữ in nghiêng báo chí & sách truyện (Serif Italic — Georgia / Times New Roman):** Lời thoại, trích dẫn văn học, báo chí Nga.
-3. **Chữ viết tay chuẩn Nga (Про́писи):** Đặt cố định chính giữa khung lưới `viewBox="0 0 120 100"` (`x="60"`, `y="54"`, `fontSize="54"` cho chữ Hoa và `fontSize="48"` cho chữ Thường) trên nền kẻ ngang + đường nghiêng **65°** (`#CBD5E1`).
-
-**Quy ước nhãn số & mũi tên vector (`strokeGuidesUpper` / `strokeGuidesLower`):**
-- Nhãn số `1`, `2`, `3`, `4` (`fontSize="10"`, in đậm) đặt cách mép chữ ~6px kèm mũi tên thẳng ngắn (`11px`, nét `1.5px`) chỉ hướng đi ban đầu của ngòi bút:
-  - `1→` Nét 1: Đỏ (`#EF4444`)
-  - `2→` Nét 2: Xanh dương (`#3B82F6`)
-  - `3→` Nét 3: Xanh lá (`#10B981`)
-  - `4→` Nét 4: Vàng (`#F59E0B`)
-- Các chữ viết liền 1 mạch có điểm đá móc nối hoặc vòng khuyết quan trọng ở cuối (`р` thường đá móc phải; `д, з, у, ц, щ` có vòng khuyết/móc dưới) bổ sung thêm 1 mũi tên phụ mảnh màu đỏ (`#EF4444`, không lặp lại số `1`).
-- Giao diện hiển thị gọn 1 thẻ duy nhất **Nhận diện mặt chữ (In vs Viết tay)** trải ngang `w-full` bên dưới 3 cột đối chiếu.
+3. **Chữ viết tay chuẩn Nga (Про́писи):** Hiển thị bộ **33 tệp vector SVG cục bộ** (`/images/propisi/01.svg` đến `33.svg`, `viewBox="0 0 260 110"`) tuân thủ `img-src 'self'` và được precache hoàn toàn trong Service Worker để hoạt động 100% Offline:
+   - **Lớp 1 (Nền vở ô ly 65°):** Nền sáng `#F8FAFC`, các dòng kẻ ngang chuẩn (đỉnh chữ Hoa `y=20`, đỉnh chữ Thường `y=45`, đáy chữ `y=80`, giới hạn nét khuyết dưới `y=102`) và hệ đường chéo nghiêng **65°** (`#CBD5E1`).
+   - **Lớp 2 (Dáng chữ thư pháp *Про́писи*):** Cặp Chữ Hoa (`x=20..120`) và Chữ Thường (`x=145..240`) chuẩn quy tắc sư phạm Nga (`А` hoa 2 nét đỉnh nhọn + thanh ngang; `Б, В, Г, Д, Р` hoa nét sổ uốn móc trái; `л, м, я` móc mở đầu bắt buộc; `р` thường đá móc phải; `д, з, у, ц, щ` vòng khuyết/móc kéo xuống `y=102`).
+   - **Lớp 3 (Chỉ dẫn thao tác ngòi bút):** Chấm tròn đỏ (`#EF4444`, `r=3.5`) tại điểm đặt bút đầu tiên của từng nét, số thứ tự (`1`, `2`, `3`) và mũi tên đỏ mảnh ôm sát hướng di chuyển của ngòi bút (`● Điểm đặt bút • 1→2→ Hướng đi nét • Chuẩn Про́писи`).
+- Giao diện hiển thị gọn 1 thẻ duy nhất **Nhận diện mặt chữ (In vs Viết tay)** trải ngang `w-full` bên dưới 3 cột đối chiếu, kèm khung **Viết mẫu cả từ** sử dụng font `'RussianHandwriting'`.
 
 ### 1.3. Quy tắc 8 cặp chữ dễ đọc nhầm & Nối nét
 - `Т т` → `m`; `Д д` → `D / g`; `И и / Й й` → `u / ŭ`; `П п` → `n`; `Г г` → `r` ngược; `З з` → số `3`; `Л / М / Я` → nét móc đầu bắt buộc ở chân trái (nối dưới); `Ш / Щ / Ц` → phân biệt số cột đứng & vòng thắt dưới dòng (`ц`, `щ`).

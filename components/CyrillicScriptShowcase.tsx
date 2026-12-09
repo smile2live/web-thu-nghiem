@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { RussianLetter, StrokeGuide } from "@/data/alphabet";
+import { RussianLetter } from "@/data/alphabet";
 import { stripStress } from "@/lib/speech";
 import { SpeakerIcon } from "./Icons";
 
@@ -10,13 +10,6 @@ interface CyrillicScriptShowcaseProps {
   onSpeakSampleWord: (cleanText: string, speechKey: string) => void;
   speakingKey: string | null;
 }
-
-const STEP_COLORS: Record<1 | 2 | 3 | 4, string> = {
-  1: "#EF4444",
-  2: "#3B82F6",
-  3: "#10B981",
-  4: "#F59E0B",
-};
 
 const HANDBOOK_CONFUSING_PAIRS = [
   {
@@ -68,168 +61,6 @@ const HANDBOOK_CONFUSING_PAIRS = [
     note: "Ш có 3 cột nối đáy; Щ có 3 cột + đuôi thắt dưới dòng; Ц có 2 cột + đuôi thắt dưới dòng.",
   },
 ] as const;
-
-function StrokeArrowOverlay({ guides }: { guides: StrokeGuide[] }) {
-  return (
-    <g>
-      {guides.map((guide, idx) => {
-        const color =
-          guide.color ?? (guide.step ? STEP_COLORS[guide.step] : "#EF4444");
-        const rad = (guide.angle * Math.PI) / 180;
-        const len = 11;
-        const x2 = guide.x + len * Math.cos(rad);
-        const y2 = guide.y + len * Math.sin(rad);
-        const headSize = guide.isAuxiliary ? 3.2 : 3.6;
-        const headAngle = 0.52;
-        const hx1 = x2 - headSize * Math.cos(rad - headAngle);
-        const hy1 = y2 - headSize * Math.sin(rad - headAngle);
-        const hx2 = x2 - headSize * Math.cos(rad + headAngle);
-        const hy2 = y2 - headSize * Math.sin(rad + headAngle);
-
-        const lx = guide.labelX ?? guide.x - 6.5 * Math.cos(rad);
-        const ly = guide.labelY ?? guide.y - 6.5 * Math.sin(rad);
-
-        return (
-          <g key={`${guide.step ?? "aux"}-${idx}`}>
-            <line
-              x1={guide.x}
-              y1={guide.y}
-              x2={x2}
-              y2={y2}
-              stroke={color}
-              strokeWidth={guide.isAuxiliary ? 1.1 : 1.5}
-              strokeLinecap="round"
-            />
-            <polyline
-              points={`${hx1},${hy1} ${x2},${y2} ${hx2},${hy2}`}
-              fill="none"
-              stroke={color}
-              strokeWidth={guide.isAuxiliary ? 1.1 : 1.5}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            {!guide.isAuxiliary && guide.step !== undefined && (
-              <text
-                x={lx}
-                y={ly}
-                fill={color}
-                fontSize="10"
-                fontWeight="700"
-                textAnchor="middle"
-                dominantBaseline="central"
-              >
-                {guide.step}
-              </text>
-            )}
-          </g>
-        );
-      })}
-    </g>
-  );
-}
-
-function PropisiLetterCell({
-  glyph,
-  isUpper,
-  guides,
-  textClass,
-  label,
-}: {
-  glyph: string;
-  isUpper: boolean;
-  guides: StrokeGuide[];
-  textClass: string;
-  label: string;
-}) {
-  const slantOffsets = [-30, -5, 20, 45, 70, 95];
-
-  return (
-    <div className="relative flex h-28 flex-col items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-950">
-      <svg
-        viewBox="0 0 120 100"
-        preserveAspectRatio="xMidYMid meet"
-        className="h-full w-full"
-        role="img"
-        aria-label={`Chữ viết tay ${glyph} với mũi tên hướng đi nét`}
-      >
-        {/* Horizontal ruled lines (Propisi standard) */}
-        <line
-          x1="0"
-          y1="22"
-          x2="120"
-          y2="22"
-          stroke="#CBD5E1"
-          strokeWidth="0.7"
-          strokeDasharray="2 2"
-          opacity="0.75"
-        />
-        <line
-          x1="0"
-          y1="40"
-          x2="120"
-          y2="40"
-          stroke="#94A3B8"
-          strokeWidth="0.8"
-          opacity="0.75"
-        />
-        <line
-          x1="0"
-          y1="72"
-          x2="120"
-          y2="72"
-          stroke="#94A3B8"
-          strokeWidth="0.95"
-          opacity="0.9"
-        />
-        <line
-          x1="0"
-          y1="90"
-          x2="120"
-          y2="90"
-          stroke="#CBD5E1"
-          strokeWidth="0.7"
-          strokeDasharray="2 2"
-          opacity="0.75"
-        />
-
-        {/* 65-degree slant guide lines */}
-        {slantOffsets.map((xBottom) => (
-          <line
-            key={xBottom}
-            x1={xBottom}
-            y1="100"
-            x2={xBottom + 46.63}
-            y2="0"
-            stroke="#CBD5E1"
-            strokeWidth="0.7"
-            opacity="0.7"
-          />
-        ))}
-
-        {/* Centered fixed-proportion RussianHandwriting glyph */}
-        <text
-          x="60"
-          y="54"
-          textAnchor="middle"
-          dominantBaseline="central"
-          fontSize={isUpper ? 54 : 48}
-          fontFamily='"RussianHandwriting", cursive, serif'
-          fill="currentColor"
-          className={textClass}
-        >
-          {glyph}
-        </text>
-
-        {/* Numbered stroke direction arrows */}
-        <StrokeArrowOverlay guides={guides} />
-      </svg>
-
-      <span className="pointer-events-none absolute bottom-1 right-1.5 text-[9px] font-semibold uppercase text-slate-400">
-        {label}
-      </span>
-    </div>
-  );
-}
 
 function SampleWordNotebook({ word }: { word: string }) {
   const slantOffsets = [-30, -5, 20, 45, 70, 95, 120, 145];
@@ -420,33 +251,24 @@ export function CyrillicScriptShowcase({
           </div>
         </div>
 
-        {/* Column 3: Propisi Handwriting + Numbered Stroke Arrows */}
+        {/* Column 3: Local Calligraphic Propisi Vector SVG */}
         <div className="flex flex-col justify-between rounded-2xl border border-indigo-200 bg-indigo-50/40 p-4 dark:border-indigo-900/60 dark:bg-indigo-950/20">
           <div className="flex flex-wrap items-center justify-between gap-1.5">
             <span className="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
               3. Viết tay (Про́писи)
             </span>
             <span className="rounded-md bg-white px-2 py-0.5 text-[10px] font-semibold text-slate-600 shadow-2xs dark:bg-slate-900 dark:text-slate-300">
-              <span className="text-red-500">1→</span> Nét 1 •{" "}
-              <span className="text-blue-500">2→</span> Nét 2 •{" "}
-              <span className="text-emerald-500">3→</span> Nét 3 • 65°
+              <span className="text-red-500">●</span> Điểm đặt bút •{" "}
+              <span className="text-red-500">1→2→</span> Hướng đi nét • Chuẩn Про́писи
             </span>
           </div>
 
-          <div className="my-4 grid grid-cols-2 gap-2.5">
-            <PropisiLetterCell
-              glyph={letter.upper}
-              isUpper={true}
-              guides={letter.strokeGuidesUpper}
-              textClass="text-slate-900 dark:text-white"
-              label="Hoa"
-            />
-            <PropisiLetterCell
-              glyph={letter.lower}
-              isUpper={false}
-              guides={letter.strokeGuidesLower}
-              textClass="text-indigo-700 dark:text-indigo-300"
-              label="Thường"
+          <div className="my-4 flex h-28 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-[#F8FAFC] p-1.5 dark:border-slate-700">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={`/images/propisi/${String(letter.id).padStart(2, "0")}.svg`}
+              alt={`Hướng dẫn viết tay chữ ${letter.upper} ${letter.lower} chuẩn Про́писи`}
+              className="h-full w-full object-contain"
             />
           </div>
 

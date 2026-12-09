@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 110" role="img" aria-label="Propisi Вв">
+  <!-- Layer 1: Ruled Russian 65° Notebook -->
+  <rect width="260" height="110" rx="8" fill="#F8FAFC"/>
+  <line x1="-10.0" y1="0" x2="-61.3" y2="110" stroke="#CBD5E1" stroke-width="0.75"/>
+  <line x1="12.0" y1="0" x2="-39.3" y2="110" stroke="#CBD5E1" stroke-width="0.75"/>
+  <line x1="34.0" y1="0" x2="-17.3" y2="110" stroke="#CBD5E1" stroke-width="0.75"/>
+  <line x1="56.0" y1="0" x2="4.7" y2="110" stroke="#CBD5E1" stroke-width="0.75"/>
+  <line x1="78.0" y1="0" x2="26.7" y2="110" stroke="#CBD5E1" stroke-width="0.75"/>
+  <line x1="100.0" y1="0" x2="48.7" y2="110" stroke="#CBD5E1" stroke-width="0.75"/>
+  <line x1="122.0" y1="0" x2="70.7" y2="110" stroke="#CBD5E1" stroke-width="0.75"/>
+  <line x1="144.0" y1="0" x2="92.7" y2="110" stroke="#CBD5E1" stroke-width="0.75"/>
+  <line x1="166.0" y1="0" x2="114.7" y2="110" stroke="#CBD5E1" stroke-width="0.75"/>
+  <line x1="188.0" y1="0" x2="136.7" y2="110" stroke="#CBD5E1" stroke-width="0.75"/>
+  <line x1="210.0" y1="0" x2="158.7" y2="110" stroke="#CBD5E1" stroke-width="0.75"/>
+  <line x1="232.0" y1="0" x2="180.7" y2="110" stroke="#CBD5E1" stroke-width="0.75"/>
+  <line x1="254.0" y1="0" x2="202.7" y2="110" stroke="#CBD5E1" stroke-width="0.75"/>
+  <line x1="276.0" y1="0" x2="224.7" y2="110" stroke="#CBD5E1" stroke-width="0.75"/>
+  <line x1="298.0" y1="0" x2="246.7" y2="110" stroke="#CBD5E1" stroke-width="0.75"/>
+  <line x1="0" y1="20" x2="260" y2="20" stroke="#CBD5E1" stroke-width="0.9"/>
+  <line x1="0" y1="45" x2="260" y2="45" stroke="#94A3B8" stroke-width="1.0"/>
+  <line x1="0" y1="80" x2="260" y2="80" stroke="#94A3B8" stroke-width="1.2"/>
+  <line x1="0" y1="102" x2="260" y2="102" stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="3 3"/>
+  <!-- Layer 2: Calligraphic Propisi Strokes -->
+  <g>
+    <path d="M 81.01 21 C 71.15 40, 59.46 64, 53.8 74 C 49.03 81, 39.53 81, 42.3 74 C 44.63 69, 49.6 68, 50.2 71" fill="none" stroke="#0F172A" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 68.38 32 C 75.98 20, 96.44 19, 90.38 32 C 85.25 43, 71.92 48, 65.92 48 C 77.92 48, 82.73 57, 74.13 69 C 67.47 79, 53.07 82, 46.87 76" fill="none" stroke="#0F172A" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 188.39 62 C 201.06 52, 219.45 34, 222.65 25 C 223.98 20, 216.51 21, 210.32 30 C 201.25 43, 187.93 63, 183.8 74 C 181.53 81, 193.53 81, 201.6 68 C 208.26 58, 203.06 52, 194.19 56" fill="none" stroke="#0F172A" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+    
+  </g>
+  <!-- Layer 3: Pen Stroke Guides -->
+  <g>
+    <circle cx="81.01" cy="21" r="3.5" fill="#EF4444" stroke="#FFFFFF" stroke-width="0.9"/>
+    <path d="M 69.8 29.0 L 56.2 56.0" fill="none" stroke="#EF4444" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/><polygon points="56.2,56.0 60.7,52.9 56.0,50.5" fill="#EF4444"/><text x="70.0" y="22.0" font-family="system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="800" fill="#EF4444" text-anchor="middle" dominant-baseline="central">1</text>
+    <circle cx="68.38" cy="32" r="3.5" fill="#EF4444" stroke="#FFFFFF" stroke-width="0.9"/>
+    <path d="M 90.4 17.0 Q 98.3 28.0, 87.7 42.0" fill="none" stroke="#EF4444" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/><polygon points="87.7,42.0 92.7,39.7 88.5,36.6" fill="#EF4444"/><text x="80.4" y="16.0" font-family="system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="800" fill="#EF4444" text-anchor="middle" dominant-baseline="central">2</text>
+    <circle cx="188.39" cy="62" r="3.5" fill="#EF4444" stroke="#FFFFFF" stroke-width="0.9"/>
+    <path d="M 192.9 48.0 L 213.7 25.0" fill="none" stroke="#EF4444" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/><polygon points="213.7,25.0 208.5,26.8 212.4,30.3" fill="#EF4444"/><text x="179.4" y="60.0" font-family="system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="800" fill="#EF4444" text-anchor="middle" dominant-baseline="central">1</text>
+  </g>
+</svg>

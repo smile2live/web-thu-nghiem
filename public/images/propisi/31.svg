@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 110" role="img" aria-label="Propisi Ээ">
+  <!-- Layer 1: Ruled Russian 65° Notebook -->
+  <rect width="260" height="110" rx="8" fill="#F8FAFC"/>
+  <line x1="-10.0" y1="0" x2="-61.3" y2="110" stroke="#CBD5E1" stroke-width="0.75"/>
+  <line x1="12.0" y1="0" x2="-39.3" y2="110" stroke="#CBD5E1" stroke-width="0.75"/>
+  <line x1="34.0" y1="0" x2="-17.3" y2="110" stroke="#CBD5E1" stroke-width="0.75"/>
+  <line x1="56.0" y1="0" x2="4.7" y2="110" stroke="#CBD5E1" stroke-width="0.75"/>
+  <line x1="78.0" y1="0" x2="26.7" y2="110" stroke="#CBD5E1" stroke-width="0.75"/>
+  <line x1="100.0" y1="0" x2="48.7" y2="110" stroke="#CBD5E1" stroke-width="0.75"/>
+  <line x1="122.0" y1="0" x2="70.7" y2="110" stroke="#CBD5E1" stroke-width="0.75"/>
+  <line x1="144.0" y1="0" x2="92.7" y2="110" stroke="#CBD5E1" stroke-width="0.75"/>
+  <line x1="166.0" y1="0" x2="114.7" y2="110" stroke="#CBD5E1" stroke-width="0.75"/>
+  <line x1="188.0" y1="0" x2="136.7" y2="110" stroke="#CBD5E1" stroke-width="0.75"/>
+  <line x1="210.0" y1="0" x2="158.7" y2="110" stroke="#CBD5E1" stroke-width="0.75"/>
+  <line x1="232.0" y1="0" x2="180.7" y2="110" stroke="#CBD5E1" stroke-width="0.75"/>
+  <line x1="254.0" y1="0" x2="202.7" y2="110" stroke="#CBD5E1" stroke-width="0.75"/>
+  <line x1="276.0" y1="0" x2="224.7" y2="110" stroke="#CBD5E1" stroke-width="0.75"/>
+  <line x1="298.0" y1="0" x2="246.7" y2="110" stroke="#CBD5E1" stroke-width="0.75"/>
+  <line x1="0" y1="20" x2="260" y2="20" stroke="#CBD5E1" stroke-width="0.9"/>
+  <line x1="0" y1="45" x2="260" y2="45" stroke="#94A3B8" stroke-width="1.0"/>
+  <line x1="0" y1="80" x2="260" y2="80" stroke="#94A3B8" stroke-width="1.2"/>
+  <line x1="0" y1="102" x2="260" y2="102" stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="3 3"/>
+  <!-- Layer 2: Calligraphic Propisi Strokes -->
+  <g>
+    <path d="M 68.32 30 C 74.44 19, 94.44 19, 86.72 42 C 77.99 65, 61.07 82, 47.47 79 C 43.4 77, 44.2 71, 49.06 67" fill="none" stroke="#0F172A" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 66.46 49 L 83.46 49" fill="none" stroke="#0F172A" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 193.99 50 C 199.79 44, 211.32 45, 204.86 61 C 198.87 76, 188.53 81, 181.93 78 C 179.87 76, 182.2 71, 186.13 69" fill="none" stroke="#0F172A" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 191.39 62 L 204.39 62" fill="none" stroke="#0F172A" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+    
+  </g>
+  <!-- Layer 3: Pen Stroke Guides -->
+  <g>
+    <circle cx="68.32" cy="30" r="3.5" fill="#EF4444" stroke="#FFFFFF" stroke-width="0.9"/>
+    <path d="M 84.3 15.0 Q 97.2 26.0, 88.1 52.0" fill="none" stroke="#EF4444" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/><polygon points="88.1,52.0 92.1,48.3 87.2,46.6" fill="#EF4444"/><text x="59.3" y="26.0" font-family="system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="800" fill="#EF4444" text-anchor="middle" dominant-baseline="central">1</text>
+    <circle cx="66.46" cy="49" r="3.5" fill="#EF4444" stroke="#FFFFFF" stroke-width="0.9"/>
+    <path d="M 70.3 43.0 L 85.3 43.0" fill="none" stroke="#EF4444" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/><polygon points="85.3,43.0 80.5,40.4 80.5,45.6" fill="#EF4444"/><text x="59.5" y="47.0" font-family="system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="800" fill="#EF4444" text-anchor="middle" dominant-baseline="central">2</text>
+    <circle cx="193.99" cy="50" r="3.5" fill="#EF4444" stroke="#FFFFFF" stroke-width="0.9"/>
+    <path d="M 207.7 40.0 L 214.1 52.0" fill="none" stroke="#EF4444" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/><polygon points="214.1,52.0 214.1,46.5 209.5,49.0" fill="#EF4444"/><text x="186.0" y="46.0" font-family="system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="800" fill="#EF4444" text-anchor="middle" dominant-baseline="central">1</text>
+    <circle cx="191.39" cy="62" r="3.5" fill="#EF4444" stroke="#FFFFFF" stroke-width="0.9"/>
+    <path d="M 194.7 57.0 L 204.7 57.0" fill="none" stroke="#EF4444" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/><polygon points="204.7,57.0 199.9,54.4 199.9,59.6" fill="#EF4444"/><text x="183.4" y="62.0" font-family="system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="800" fill="#EF4444" text-anchor="middle" dominant-baseline="central">2</text>
+  </g>
+</svg>

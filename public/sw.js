@@ -1,4 +1,4 @@
-const CACHE_NAME = "poraru-pwa-v13";
+const CACHE_NAME = "poraru-pwa-v14";
 
 const PRECACHE_URLS = [
   "/",
@@ -10,6 +10,39 @@ const PRECACHE_URLS = [
   "/favicon.ico",
   "/fonts/MarckScript-Cyrillic.woff2",
   "/fonts/MarckScript-Latin.woff2",
+  "/images/propisi/01.svg",
+  "/images/propisi/02.svg",
+  "/images/propisi/03.svg",
+  "/images/propisi/04.svg",
+  "/images/propisi/05.svg",
+  "/images/propisi/06.svg",
+  "/images/propisi/07.svg",
+  "/images/propisi/08.svg",
+  "/images/propisi/09.svg",
+  "/images/propisi/10.svg",
+  "/images/propisi/11.svg",
+  "/images/propisi/12.svg",
+  "/images/propisi/13.svg",
+  "/images/propisi/14.svg",
+  "/images/propisi/15.svg",
+  "/images/propisi/16.svg",
+  "/images/propisi/17.svg",
+  "/images/propisi/18.svg",
+  "/images/propisi/19.svg",
+  "/images/propisi/20.svg",
+  "/images/propisi/21.svg",
+  "/images/propisi/22.svg",
+  "/images/propisi/23.svg",
+  "/images/propisi/24.svg",
+  "/images/propisi/25.svg",
+  "/images/propisi/26.svg",
+  "/images/propisi/27.svg",
+  "/images/propisi/28.svg",
+  "/images/propisi/29.svg",
+  "/images/propisi/30.svg",
+  "/images/propisi/31.svg",
+  "/images/propisi/32.svg",
+  "/images/propisi/33.svg",
 ];
 
 self.addEventListener("install", (event) => {
