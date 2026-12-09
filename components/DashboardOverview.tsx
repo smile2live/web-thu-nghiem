@@ -2,6 +2,7 @@
 
 import { ChangeEvent, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { RUSSIAN_ALPHABET } from "@/data/alphabet";
+import { DIALOGUES_A1 } from "@/data/dialoguesA1";
 import { SENTENCES_A1 } from "@/data/sentencesA1";
 import { VOCAB_A1 } from "@/data/vocabA1";
 import {
@@ -10,6 +11,7 @@ import {
   encodePoraruSyncCode,
   getEffectiveStreakCount,
   getLocalDateKey,
+  MAX_PORARU_IMPORT_BYTES,
   restorePoraruBackup,
   restorePoraruFromSyncCode,
   STORAGE_KEYS,
@@ -18,7 +20,7 @@ import {
 } from "@/lib/storage";
 import { SettingsIcon, SparklesIcon } from "./Icons";
 
-export type DashboardTabTarget = "alphabet" | "vocab" | "sentence";
+export type DashboardTabTarget = "alphabet" | "vocab" | "sentence" | "dialogue";
 
 export interface SmartReviewAction {
   target: DashboardTabTarget;
@@ -27,7 +29,7 @@ export interface SmartReviewAction {
 }
 
 interface DashboardOverviewProps {
-  activeTab: "alphabet" | "vocab" | "sentence" | "quiz";
+  activeTab: "alphabet" | "vocab" | "sentence" | "dialogue" | "quiz";
   onSelectTab: (tab: DashboardTabTarget) => void;
   onSmartReview: (action: SmartReviewAction) => void;
 }
@@ -65,6 +67,10 @@ export function DashboardOverview({
     STORAGE_KEYS.sentencesMastered,
     EMPTY_IDS
   );
+  const [dialogueIds] = useLocalStorageValue<number[]>(
+    STORAGE_KEYS.dialoguesMastered,
+    EMPTY_IDS
+  );
   const [streakData] = useLocalStorageValue<StudyStreakData>(
     STORAGE_KEYS.studyStreak,
     DEFAULT_STUDY_STREAK
@@ -86,6 +92,7 @@ export function DashboardOverview({
   const alphaSet = useMemo(() => new Set(alphaIds), [alphaIds]);
   const vocabSet = useMemo(() => new Set(vocabIds), [vocabIds]);
   const sentenceSet = useMemo(() => new Set(sentenceIds), [sentenceIds]);
+  const dialogueSet = useMemo(() => new Set(dialogueIds), [dialogueIds]);
 
   const alphaCount = useMemo(
     () => RUSSIAN_ALPHABET.filter((l) => alphaSet.has(l.id)).length,
@@ -99,10 +106,18 @@ export function DashboardOverview({
     () => SENTENCES_A1.filter((s) => sentenceSet.has(s.id)).length,
     [sentenceSet]
   );
+  const dialogueCount = useMemo(
+    () => DIALOGUES_A1.filter((d) => dialogueSet.has(d.id)).length,
+    [dialogueSet]
+  );
 
   const totalItems =
-    RUSSIAN_ALPHABET.length + VOCAB_A1.length + SENTENCES_A1.length; // 123
-  const totalMastered = alphaCount + vocabCount + sentenceCount;
+    RUSSIAN_ALPHABET.length +
+    VOCAB_A1.length +
+    SENTENCES_A1.length +
+    DIALOGUES_A1.length; // 153
+  const totalMastered =
+    alphaCount + vocabCount + sentenceCount + dialogueCount;
   const remainingCount = totalItems - totalMastered;
   const totalPercent = Math.round((totalMastered / totalItems) * 100);
 
@@ -146,8 +161,21 @@ export function DashboardOverview({
       return;
     }
 
-    // 100% mastered: random review across Vocab A1 or Sentence Builder
-    if (Math.random() < 0.5) {
+    const firstUnmasteredDialogue = DIALOGUES_A1.find(
+      (d) => !dialogueSet.has(d.id)
+    );
+    if (firstUnmasteredDialogue) {
+      onSmartReview({
+        target: "dialogue",
+        mode: "unmastered",
+        itemId: firstUnmasteredDialogue.id,
+      });
+      return;
+    }
+
+    // 100% mastered: random review across Vocab A1, Sentence Builder, or Dialogue A1
+    const roll = Math.random();
+    if (roll < 0.34) {
       const randomCard =
         VOCAB_A1[Math.floor(Math.random() * VOCAB_A1.length)];
       onSmartReview({
@@ -155,13 +183,21 @@ export function DashboardOverview({
         mode: "random",
         itemId: randomCard.id,
       });
-    } else {
+    } else if (roll < 0.67) {
       const randomSentence =
         SENTENCES_A1[Math.floor(Math.random() * SENTENCES_A1.length)];
       onSmartReview({
         target: "sentence",
         mode: "random",
         itemId: randomSentence.id,
+      });
+    } else {
+      const randomDialogue =
+        DIALOGUES_A1[Math.floor(Math.random() * DIALOGUES_A1.length)];
+      onSmartReview({
+        target: "dialogue",
+        mode: "random",
+        itemId: randomDialogue.id,
       });
     }
   };
@@ -226,6 +262,14 @@ export function DashboardOverview({
   const handleImportFile = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (!file) return;
+    if (file.size > MAX_PORARU_IMPORT_BYTES) {
+      setBackupMessage({
+        ok: false,
+        text: "Tệp sao lưu vượt quá giới hạn cho phép (tối đa 50 KB).",
+      });
+      event.target.value = "";
+      return;
+    }
     try {
       const text = await file.text();
       const result = restorePoraruBackup(text);
@@ -408,9 +452,9 @@ export function DashboardOverview({
         </div>
       )}
 
-      {/* Bottom Row: 3 Compact Stat Cards + 1-Tap Smart Review CTA */}
+      {/* Bottom Row: 4 Compact Stat Cards + 1-Tap Smart Review CTA */}
       <div className="mt-4 grid gap-3 lg:grid-cols-[1fr_auto] lg:items-stretch">
-        <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
+        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
           {(
             [
               {
@@ -433,6 +477,13 @@ export function DashboardOverview({
                 done: sentenceCount,
                 total: SENTENCES_A1.length,
                 accent: "text-emerald-600 dark:text-emerald-400",
+              },
+              {
+                key: "dialogue",
+                label: "Hội thoại A1",
+                done: dialogueCount,
+                total: DIALOGUES_A1.length,
+                accent: "text-violet-600 dark:text-violet-400",
               },
             ] as const
           ).map((stat) => {

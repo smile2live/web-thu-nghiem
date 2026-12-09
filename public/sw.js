@@ -1,4 +1,4 @@
-const CACHE_NAME = "poraru-pwa-v7";
+const CACHE_NAME = "poraru-pwa-v9";
 
 const PRECACHE_URLS = [
   "/",

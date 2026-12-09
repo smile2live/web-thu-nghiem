@@ -6,6 +6,7 @@ export const STORAGE_KEYS = {
   alphabetMastered: "poraru_alphabet_mastered",
   vocabMastered: "poraru_vocab_a1_mastered",
   sentencesMastered: "poraru_sentences_a1_mastered",
+  dialoguesMastered: "poraru_dialogues_a1_mastered",
   quizBestScores: "poraru_quiz_best_scores",
   studyStreak: "poraru_study_streak",
 } as const;
@@ -28,6 +29,7 @@ export interface PoraruBackupPayload {
     [STORAGE_KEYS.alphabetMastered]: number[];
     [STORAGE_KEYS.vocabMastered]: number[];
     [STORAGE_KEYS.sentencesMastered]: number[];
+    [STORAGE_KEYS.dialoguesMastered]: number[];
     [STORAGE_KEYS.quizBestScores]: Record<string, number>;
     [STORAGE_KEYS.studyStreak]: StudyStreakData;
   };
@@ -136,6 +138,10 @@ export function createPoraruBackup(): PoraruBackupPayload {
         STORAGE_KEYS.sentencesMastered,
         []
       ),
+      [STORAGE_KEYS.dialoguesMastered]: readJsonFromStorage<number[]>(
+        STORAGE_KEYS.dialoguesMastered,
+        []
+      ),
       [STORAGE_KEYS.quizBestScores]: readJsonFromStorage<
         Record<string, number>
       >(STORAGE_KEYS.quizBestScores, {}),
@@ -147,8 +153,50 @@ export function createPoraruBackup(): PoraruBackupPayload {
   };
 }
 
-function sanitizeNumberArray(input: unknown, maxId: number): number[] {
-  if (!Array.isArray(input)) return [];
+export const MAX_PORARU_IMPORT_BYTES = 50 * 1024; // 50 KB
+
+const WHITELISTED_QUIZ_MODES = [
+  "cyrillic-recognition",
+  "letter-listening",
+  "vocab-listening",
+] as const;
+
+function getUtf8ByteLength(text: string): number {
+  if (typeof TextEncoder !== "undefined") {
+    return new TextEncoder().encode(text).length;
+  }
+  return text.length * 2;
+}
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    !Array.isArray(value) &&
+    Object.getPrototypeOf(value) === Object.prototype
+  );
+}
+
+function isValidDateKey(value: unknown): value is string {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    return false;
+  }
+  const [year, month, day] = value.split("-").map(Number);
+  const parsed = new Date(year, month - 1, day);
+  return (
+    parsed.getFullYear() === year &&
+    parsed.getMonth() === month - 1 &&
+    parsed.getDate() === day
+  );
+}
+
+function sanitizeIdArray(
+  input: unknown,
+  maxId: number
+): number[] | null {
+  if (!Array.isArray(input)) {
+    return null;
+  }
   const valid = new Set<number>();
   for (const item of input) {
     if (
@@ -163,97 +211,218 @@ function sanitizeNumberArray(input: unknown, maxId: number): number[] {
   return Array.from(valid);
 }
 
+function sanitizeQuizScores(input: unknown): Record<string, number> | null {
+  if (!isPlainObject(input)) {
+    return null;
+  }
+  const cleanScores: Record<string, number> = {
+    "cyrillic-recognition": 0,
+    "letter-listening": 0,
+    "vocab-listening": 0,
+  };
+  for (const mode of WHITELISTED_QUIZ_MODES) {
+    if (Object.prototype.hasOwnProperty.call(input, mode)) {
+      const val = input[mode];
+      if (typeof val === "number" && Number.isFinite(val) && val >= 0) {
+        cleanScores[mode] = Math.min(1000000, Math.floor(val));
+      }
+    }
+  }
+  return cleanScores;
+}
+
+function sanitizeStudyStreak(input: unknown): StudyStreakData | null {
+  if (!isPlainObject(input)) {
+    return null;
+  }
+  const rawCount = Object.prototype.hasOwnProperty.call(input, "count")
+    ? input.count
+    : 0;
+  const count =
+    typeof rawCount === "number" &&
+    Number.isFinite(rawCount) &&
+    rawCount >= 0
+      ? Math.min(36500, Math.floor(rawCount))
+      : 0;
+
+  const rawDate = Object.prototype.hasOwnProperty.call(input, "lastActiveDate")
+    ? input.lastActiveDate
+    : null;
+  const lastActiveDate = isValidDateKey(rawDate) ? rawDate : null;
+
+  return {
+    count,
+    lastActiveDate,
+  };
+}
+
 export function restorePoraruBackup(rawJson: string): {
   ok: boolean;
   message: string;
 } {
-  try {
-    const parsed = JSON.parse(rawJson) as Partial<PoraruBackupPayload> & {
-      data?: Record<string, unknown>;
+  if (getUtf8ByteLength(rawJson) > MAX_PORARU_IMPORT_BYTES) {
+    return {
+      ok: false,
+      message: "Dữ liệu khôi phục vượt quá giới hạn cho phép (tối đa 50 KB).",
     };
-    const sourceData =
-      parsed && typeof parsed === "object" && parsed.data && typeof parsed.data === "object"
-        ? parsed.data
-        : (parsed as Record<string, unknown>);
+  }
 
-    if (!sourceData || typeof sourceData !== "object") {
+  try {
+    const parsed: unknown = JSON.parse(rawJson);
+    if (!isPlainObject(parsed)) {
       return { ok: false, message: "Định dạng tệp JSON không hợp lệ." };
     }
 
-    const hasAnyKey = Object.values(STORAGE_KEYS).some(
-      (key) => key in sourceData
-    );
-    if (!hasAnyKey) {
+    if (
+      Object.prototype.hasOwnProperty.call(parsed, "app") &&
+      parsed.app !== "PoraRu"
+    ) {
       return {
         ok: false,
-        message: "Tệp JSON không chứa dữ liệu tiến độ của PoraRu.",
+        message: "Tệp JSON không phải dữ liệu sao lưu của PoraRu.",
       };
     }
 
-    if (STORAGE_KEYS.alphabetMastered in sourceData) {
-      writeJsonToStorage(
-        STORAGE_KEYS.alphabetMastered,
-        sanitizeNumberArray(sourceData[STORAGE_KEYS.alphabetMastered], 33)
-      );
+    if (
+      Object.prototype.hasOwnProperty.call(parsed, "version") &&
+      parsed.version !== 1
+    ) {
+      return {
+        ok: false,
+        message: "Phiên bản tệp sao lưu không được hỗ trợ.",
+      };
     }
 
-    if (STORAGE_KEYS.vocabMastered in sourceData) {
-      writeJsonToStorage(
-        STORAGE_KEYS.vocabMastered,
-        sanitizeNumberArray(sourceData[STORAGE_KEYS.vocabMastered], 60)
-      );
+    const sourceData = Object.prototype.hasOwnProperty.call(parsed, "data")
+      ? parsed.data
+      : parsed;
+
+    if (!isPlainObject(sourceData)) {
+      return { ok: false, message: "Cấu trúc dữ liệu bên trong không hợp lệ." };
     }
 
-    if (STORAGE_KEYS.sentencesMastered in sourceData) {
-      writeJsonToStorage(
-        STORAGE_KEYS.sentencesMastered,
-        sanitizeNumberArray(sourceData[STORAGE_KEYS.sentencesMastered], 30)
-      );
+    const hasOwn = (k: string) =>
+      Object.prototype.hasOwnProperty.call(sourceData, k);
+
+    const hasAnyWhitelistedKey = Object.values(STORAGE_KEYS).some((key) =>
+      hasOwn(key)
+    );
+    if (!hasAnyWhitelistedKey) {
+      return {
+        ok: false,
+        message: "Tệp JSON không chứa dữ liệu tiến độ hợp lệ của PoraRu.",
+      };
     }
 
-    if (STORAGE_KEYS.quizBestScores in sourceData) {
-      const rawScores = sourceData[STORAGE_KEYS.quizBestScores];
-      if (rawScores && typeof rawScores === "object" && !Array.isArray(rawScores)) {
-        const cleanScores: Record<string, number> = {
-          "cyrillic-recognition": 0,
-          "letter-listening": 0,
-          "vocab-listening": 0,
+    const stagedWrites: Array<{ key: string; value: unknown }> = [];
+
+    if (hasOwn(STORAGE_KEYS.alphabetMastered)) {
+      const cleanAlpha = sanitizeIdArray(
+        sourceData[STORAGE_KEYS.alphabetMastered],
+        33
+      );
+      if (cleanAlpha === null) {
+        return {
+          ok: false,
+          message: "Dữ liệu bảng chữ cái không hợp lệ.",
         };
-        for (const key of Object.keys(cleanScores)) {
-          const val = (rawScores as Record<string, unknown>)[key];
-          if (typeof val === "number" && Number.isFinite(val) && val >= 0) {
-            cleanScores[key] = Math.floor(val);
-          }
-        }
-        writeJsonToStorage(STORAGE_KEYS.quizBestScores, cleanScores);
       }
+      stagedWrites.push({
+        key: STORAGE_KEYS.alphabetMastered,
+        value: cleanAlpha,
+      });
     }
 
-    if (STORAGE_KEYS.studyStreak in sourceData) {
-      const rawStreak = sourceData[STORAGE_KEYS.studyStreak] as
-        | Partial<StudyStreakData>
-        | undefined;
-      if (rawStreak && typeof rawStreak === "object") {
-        const count =
-          typeof rawStreak.count === "number" &&
-          Number.isFinite(rawStreak.count) &&
-          rawStreak.count >= 0
-            ? Math.floor(rawStreak.count)
-            : 0;
-        const lastActiveDate =
-          typeof rawStreak.lastActiveDate === "string"
-            ? rawStreak.lastActiveDate
-            : null;
-        writeJsonToStorage(STORAGE_KEYS.studyStreak, {
-          count,
-          lastActiveDate,
-        });
+    if (hasOwn(STORAGE_KEYS.vocabMastered)) {
+      const cleanVocab = sanitizeIdArray(
+        sourceData[STORAGE_KEYS.vocabMastered],
+        84
+      );
+      if (cleanVocab === null) {
+        return {
+          ok: false,
+          message: "Dữ liệu từ vựng A1 không hợp lệ.",
+        };
       }
+      stagedWrites.push({
+        key: STORAGE_KEYS.vocabMastered,
+        value: cleanVocab,
+      });
+    }
+
+    if (hasOwn(STORAGE_KEYS.sentencesMastered)) {
+      const cleanSentences = sanitizeIdArray(
+        sourceData[STORAGE_KEYS.sentencesMastered],
+        30
+      );
+      if (cleanSentences === null) {
+        return {
+          ok: false,
+          message: "Dữ liệu ghép câu A1 không hợp lệ.",
+        };
+      }
+      stagedWrites.push({
+        key: STORAGE_KEYS.sentencesMastered,
+        value: cleanSentences,
+      });
+    }
+
+    if (hasOwn(STORAGE_KEYS.dialoguesMastered)) {
+      const cleanDialogues = sanitizeIdArray(
+        sourceData[STORAGE_KEYS.dialoguesMastered],
+        6
+      );
+      if (cleanDialogues === null) {
+        return {
+          ok: false,
+          message: "Dữ liệu hội thoại A1 không hợp lệ.",
+        };
+      }
+      stagedWrites.push({
+        key: STORAGE_KEYS.dialoguesMastered,
+        value: cleanDialogues,
+      });
+    }
+
+    if (hasOwn(STORAGE_KEYS.quizBestScores)) {
+      const cleanScores = sanitizeQuizScores(
+        sourceData[STORAGE_KEYS.quizBestScores]
+      );
+      if (cleanScores === null) {
+        return {
+          ok: false,
+          message: "Dữ liệu điểm kỷ lục trắc nghiệm không hợp lệ.",
+        };
+      }
+      stagedWrites.push({
+        key: STORAGE_KEYS.quizBestScores,
+        value: cleanScores,
+      });
+    }
+
+    if (hasOwn(STORAGE_KEYS.studyStreak)) {
+      const cleanStreak = sanitizeStudyStreak(
+        sourceData[STORAGE_KEYS.studyStreak]
+      );
+      if (cleanStreak === null) {
+        return {
+          ok: false,
+          message: "Dữ liệu chuỗi ngày học không hợp lệ.",
+        };
+      }
+      stagedWrites.push({
+        key: STORAGE_KEYS.studyStreak,
+        value: cleanStreak,
+      });
+    }
+
+    for (const entry of stagedWrites) {
+      writeJsonToStorage(entry.key, entry.value);
     }
 
     return {
       ok: true,
-      message: "Đã khôi phục toàn bộ tiến độ học tập thành công!",
+      message: "Đã khôi phục toàn bộ tiến độ học tập an toàn!",
     };
   } catch {
     return {
@@ -280,6 +449,13 @@ export function restorePoraruFromSyncCode(rawCode: string): {
     };
   }
 
+  if (getUtf8ByteLength(trimmed) > MAX_PORARU_IMPORT_BYTES) {
+    return {
+      ok: false,
+      message: "Mã đồng bộ vượt quá kích thước cho phép (tối đa 50 KB).",
+    };
+  }
+
   let decodedJson: string;
   try {
     decodedJson = decodeURIComponent(escape(atob(trimmed)));
@@ -295,14 +471,13 @@ export function restorePoraruFromSyncCode(rawCode: string): {
   if (!result.ok) {
     return {
       ok: false,
-      message:
-        "Mã đồng bộ không chứa dữ liệu PoraRu hợp lệ. Vui lòng kiểm tra lại.",
+      message: result.message,
     };
   }
 
   return {
     ok: true,
-    message: "Đã nạp mã đồng bộ và cập nhật toàn bộ tiến độ thành công!",
+    message: "Đã nạp mã đồng bộ và cập nhật toàn bộ tiến độ an toàn!",
   };
 }
 

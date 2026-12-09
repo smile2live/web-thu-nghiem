@@ -13,6 +13,7 @@ import {
   DashboardOverview,
   SmartReviewAction,
 } from "@/components/DashboardOverview";
+import { DialogueTab } from "@/components/DialogueTab";
 import { QuizTab } from "@/components/QuizTab";
 import {
   SentenceBuilderTab,
@@ -37,7 +38,7 @@ import {
   useLocalStorageValue,
 } from "@/lib/storage";
 
-type ActiveTab = "alphabet" | "vocab" | "sentence" | "quiz";
+type ActiveTab = "alphabet" | "vocab" | "quiz" | "sentence" | "dialogue";
 type CategoryFilter = "all" | "unmastered" | LetterCategory;
 
 interface BeforeInstallPromptEvent extends Event {
@@ -125,6 +126,13 @@ export default function Home() {
     session: 0,
     levelFilter: "all",
     statusFilter: "all",
+  });
+
+  const [dialogueLaunch, setDialogueLaunch] = useState<{
+    session: number;
+    dialogueId?: number;
+  }>({
+    session: 0,
   });
 
   const isSpeechSupported = useSpeechSupported();
@@ -301,13 +309,22 @@ export default function Home() {
       return;
     }
 
-    setSentenceLaunch((prev) => ({
+    if (action.target === "sentence") {
+      setSentenceLaunch((prev) => ({
+        session: prev.session + 1,
+        levelFilter: "all",
+        statusFilter: action.mode === "unmastered" ? "unmastered" : "all",
+        exerciseId: action.itemId,
+      }));
+      setActiveTab("sentence");
+      return;
+    }
+
+    setDialogueLaunch((prev) => ({
       session: prev.session + 1,
-      levelFilter: "all",
-      statusFilter: action.mode === "unmastered" ? "unmastered" : "all",
-      exerciseId: action.itemId,
+      dialogueId: action.itemId,
     }));
-    setActiveTab("sentence");
+    setActiveTab("dialogue");
   }, []);
 
   const filteredLetters = useMemo(() => {
@@ -444,7 +461,7 @@ export default function Home() {
               Пора́ учи́ть ру́сский! — Đã đến lúc học tiếng Nga
             </p>
             <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
-              Học 33 chữ cái Kirin, 60 thẻ từ vựng A1, ghép câu và luyện nghe phản xạ.
+              Học 33 chữ cái Kirin, 84 thẻ từ vựng A1, ghép câu, hội thoại và luyện nghe phản xạ.
             </p>
           </div>
 
@@ -495,10 +512,11 @@ export default function Home() {
           >
             {(
               [
-                { key: "alphabet", label: "Bảng chữ cái (33)" },
-                { key: "vocab", label: "Từ vựng A1 (Flashcard 3D)" },
-                { key: "sentence", label: "Ghép câu A1" },
+                { key: "alphabet", label: "Bảng chữ cái" },
+                { key: "vocab", label: "Từ vựng A1" },
                 { key: "quiz", label: "Trắc nghiệm nhanh" },
+                { key: "sentence", label: "Ghép câu A1" },
+                { key: "dialogue", label: "Hội thoại A1" },
               ] as const
             ).map((tab) => (
               <button
@@ -861,6 +879,16 @@ export default function Home() {
 
         {/* Quiz Tab */}
         {activeTab === "quiz" && <QuizTab onSpeakRussian={speakRussianText} />}
+
+        {/* Mini-Dialogues A1 Tab */}
+        {activeTab === "dialogue" && (
+          <DialogueTab
+            key={dialogueLaunch.session}
+            onSpeakRussian={speakRussianText}
+            speakingKey={speakingKey}
+            initialDialogueId={dialogueLaunch.dialogueId}
+          />
+        )}
       </div>
 
       {/* Mobile Sticky Bottom Quick-Pronounce Bar */}

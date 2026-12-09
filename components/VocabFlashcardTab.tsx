@@ -230,7 +230,7 @@ export function VocabFlashcardTab({
             className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs dark:border-rose-900/60 dark:bg-rose-950/40"
           >
             <span className="font-medium text-rose-800 dark:text-rose-200">
-              Xóa toàn bộ tiến độ đã thuộc của 60 thẻ A1?
+              Xóa toàn bộ tiến độ đã thuộc của {VOCAB_A1.length} thẻ A1?
             </span>
             <div className="flex items-center gap-2">
               <button
@@ -273,7 +273,7 @@ export function VocabFlashcardTab({
                 : "bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
             }`}
           >
-            Tất cả (60)
+            Tất cả ({VOCAB_A1.length})
           </button>
           {VOCAB_A1_TOPICS.map((topic, idx) => (
             <button
@@ -303,7 +303,7 @@ export function VocabFlashcardTab({
             Bạn đã thuộc hết tất cả thẻ trong bộ lọc này!
           </p>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-            Chuyển sang chế độ &ldquo;Tất cả&rdquo; để ôn lại toàn bộ 60 thẻ A1.
+            Chuyển sang chế độ &ldquo;Tất cả&rdquo; để ôn lại toàn bộ {VOCAB_A1.length} thẻ A1.
           </p>
           <button
             type="button"
@@ -315,7 +315,7 @@ export function VocabFlashcardTab({
             }}
             className="mt-4 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-500 cursor-pointer"
           >
-            Xem tất cả 60 thẻ
+            Xem tất cả {VOCAB_A1.length} thẻ
           </button>
         </div>
       ) : (
