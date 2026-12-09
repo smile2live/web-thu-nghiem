@@ -23,24 +23,26 @@
   <line x1="0" y1="102" x2="260" y2="102" stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="3 3"/>
   <!-- Layer 2: Calligraphic Propisi Strokes -->
   <g>
-    <path d="M 38.73 72 C 32 80, 37.07 82, 46.26 73 L 83.98 20" fill="none" stroke="#0F172A" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M 83.98 20 C 75.32 45, 67.6 68, 64.4 77 C 63.53 81, 68.53 81, 79.2 71" fill="none" stroke="#0F172A" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M 50.19 56 C 59.42 55.5, 71.42 55.5, 81.19 56" fill="none" stroke="#0F172A" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M 209.76 48 C 206.45 43.5, 192.97 51, 185.03 66 C 178.72 78.5, 186.12 82, 194.39 77.5 C 201.95 72.5, 211.52 53, 209.76 48" fill="none" stroke="#0F172A" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M 212.32 45 C 205.33 60, 198.76 73, 197.17 77.5 C 196.53 81, 201.53 81, 210.7 71" fill="none" stroke="#0F172A" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 36.73 72 C 30 80, 35.07 82, 44.26 73 L 83.98 20" fill="none" stroke="#0F172A" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 83.98 20 C 76.32 45, 69.6 68, 66.4 77 C 65.53 81, 70.53 81, 81.2 71" fill="none" stroke="#0F172A" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 49.19 56 C 59.42 55.5, 71.42 55.5, 83.19 56" fill="none" stroke="#0F172A" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 209.76 48 C 206.45 43.5, 192.97 51, 185.03 66 C 178.72 78.5, 186.12 82, 194.39 77.5 C 201.95 72.5, 211.52 53, 209.76 48 M 209.92 48 C 211.85 46, 212.32 45, 212.32 45 C 205.33 60, 198.76 73, 197.17 77.5 C 196.53 81, 201.53 81, 210.7 71" fill="none" stroke="#0F172A" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
     
   </g>
   <!-- Layer 3: Pen Stroke Guides -->
   <g>
-    <circle cx="38.73" cy="72" r="3.5" fill="#EF4444" stroke="#FFFFFF" stroke-width="0.9"/>
-    <path d="M 47.9 61.0 L 66.6 38.0" fill="none" stroke="#EF4444" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/><polygon points="66.6,38.0 61.5,40.1 65.6,43.4" fill="#EF4444"/><text x="29.7" y="69.0" font-family="system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="800" fill="#EF4444" text-anchor="middle" dominant-baseline="central">1</text>
-    <circle cx="83.98" cy="20" r="3.5" fill="#EF4444" stroke="#FFFFFF" stroke-width="0.9"/>
-    <path d="M 87.3 28.0 L 80.6 53.0" fill="none" stroke="#EF4444" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/><polygon points="80.6,53.0 84.3,49.0 79.3,47.7" fill="#EF4444"/><text x="93.0" y="17.0" font-family="system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="800" fill="#EF4444" text-anchor="middle" dominant-baseline="central">2</text>
-    <circle cx="50.19" cy="56" r="3.5" fill="#EF4444" stroke="#FFFFFF" stroke-width="0.9"/>
-    <path d="M 60.0 50.0 L 80.0 50.0" fill="none" stroke="#EF4444" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/><polygon points="80.0,50.0 75.2,47.4 75.2,52.6" fill="#EF4444"/><text x="42.2" y="52.0" font-family="system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="800" fill="#EF4444" text-anchor="middle" dominant-baseline="central">3</text>
-    <circle cx="209.92" cy="48" r="3.5" fill="#EF4444" stroke="#FFFFFF" stroke-width="0.9"/>
-    <path d="M 205.2 41.0 L 190.1 54.0" fill="none" stroke="#EF4444" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/><polygon points="190.1,54.0 195.5,52.8 192.1,48.9" fill="#EF4444"/><text x="201.9" y="39.0" font-family="system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="800" fill="#EF4444" text-anchor="middle" dominant-baseline="central">1</text>
-    <circle cx="212.32" cy="45" r="3.5" fill="#EF4444" stroke="#FFFFFF" stroke-width="0.9"/>
-    <path d="M 216.0 50.0 L 205.7 72.0" fill="none" stroke="#EF4444" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/><polygon points="205.7,72.0 210.1,68.7 205.4,66.6" fill="#EF4444"/><text x="222.3" y="42.0" font-family="system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="800" fill="#EF4444" text-anchor="middle" dominant-baseline="central">2</text>
+    <circle cx="36.73" cy="72" r="2.5" fill="#EF4444" stroke="#FFFFFF" stroke-width="0.8"/>
+    <path d="M 38.9 61.0 L 50.5 49.0" fill="none" stroke="#EF4444" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polygon points="50.5,49.0 45.9,50.4 49.2,53.6" fill="#EF4444"/>
+    <text x="29.8" y="69.9" font-family="system-ui,-apple-system,sans-serif" font-size="9" font-weight="800" fill="#EF4444" text-anchor="middle" dominant-baseline="central">1</text>
+    <circle cx="83.98" cy="20" r="2.5" fill="#EF4444" stroke="#FFFFFF" stroke-width="0.8"/>
+    <path d="M 92.3 28.0 L 87.7 42.0" fill="none" stroke="#EF4444" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polygon points="87.7,42.0 91.2,38.7 86.8,37.3" fill="#EF4444"/>
+    <text x="89.1" y="14.9" font-family="system-ui,-apple-system,sans-serif" font-size="9" font-weight="800" fill="#EF4444" text-anchor="middle" dominant-baseline="central">2</text>
+    <circle cx="49.19" cy="56" r="2.5" fill="#EF4444" stroke="#FFFFFF" stroke-width="0.8"/>
+    <path d="M 53.5 66.0 L 63.5 66.0" fill="none" stroke="#EF4444" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polygon points="63.5,66.0 59.3,63.7 59.3,68.3" fill="#EF4444"/>
+    <text x="42.1" y="54.6" font-family="system-ui,-apple-system,sans-serif" font-size="9" font-weight="800" fill="#EF4444" text-anchor="middle" dominant-baseline="central">3</text>
+    <circle cx="209.72" cy="48" r="2.5" fill="#EF4444" stroke="#FFFFFF" stroke-width="0.8"/>
+    <path d="M 204.6 38.0 L 190.4 47.0" fill="none" stroke="#EF4444" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polygon points="190.4,47.0 195.2,46.7 192.7,42.8" fill="#EF4444"/>
+    <text x="217.2" y="45.0" font-family="system-ui,-apple-system,sans-serif" font-size="9" font-weight="800" fill="#EF4444" text-anchor="middle" dominant-baseline="central">1</text>
+    <path d="M 217.1 52.0 L 211.0 65.0" fill="none" stroke="#EF4444" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round"/><polygon points="211.0,65.0 214.4,62.4 210.8,60.7" fill="#EF4444"/>
   </g>
 </svg>
