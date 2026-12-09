@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { RussianLetter, StartPoint } from "@/data/alphabet";
+import { RussianLetter, StrokeGuide } from "@/data/alphabet";
 import { stripStress } from "@/lib/speech";
 import { SpeakerIcon } from "./Icons";
 
@@ -11,14 +11,12 @@ interface CyrillicScriptShowcaseProps {
   speakingKey: string | null;
 }
 
-const STROKE_ARROW_LEGEND = [
-  { symbol: "↘", label: "Kéo xiên xuống" },
-  { symbol: "↗", label: "Hất xiên lên" },
-  { symbol: "↻", label: "Lượn vòng thuận KĐH" },
-  { symbol: "↺", label: "Lượn vòng ngược KĐH" },
-  { symbol: "↳", label: "Đá móc nối sang phải" },
-  { symbol: "↲", label: "Uốn móc sang trái" },
-] as const;
+const STEP_COLORS: Record<1 | 2 | 3 | 4, string> = {
+  1: "#EF4444",
+  2: "#3B82F6",
+  3: "#10B981",
+  4: "#F59E0B",
+};
 
 const HANDBOOK_CONFUSING_PAIRS = [
   {
@@ -71,36 +69,100 @@ const HANDBOOK_CONFUSING_PAIRS = [
   },
 ] as const;
 
-function NotebookGridSvg({
-  dot,
-  showMiddleLine = true,
+function StrokeArrowOverlay({ guides }: { guides: StrokeGuide[] }) {
+  return (
+    <g>
+      {guides.map((guide, idx) => {
+        const color =
+          guide.color ?? (guide.step ? STEP_COLORS[guide.step] : "#EF4444");
+        const rad = (guide.angle * Math.PI) / 180;
+        const len = 11;
+        const x2 = guide.x + len * Math.cos(rad);
+        const y2 = guide.y + len * Math.sin(rad);
+        const headSize = guide.isAuxiliary ? 3.2 : 3.6;
+        const headAngle = 0.52;
+        const hx1 = x2 - headSize * Math.cos(rad - headAngle);
+        const hy1 = y2 - headSize * Math.sin(rad - headAngle);
+        const hx2 = x2 - headSize * Math.cos(rad + headAngle);
+        const hy2 = y2 - headSize * Math.sin(rad + headAngle);
+
+        const lx = guide.labelX ?? guide.x - 6.5 * Math.cos(rad);
+        const ly = guide.labelY ?? guide.y - 6.5 * Math.sin(rad);
+
+        return (
+          <g key={`${guide.step ?? "aux"}-${idx}`}>
+            <line
+              x1={guide.x}
+              y1={guide.y}
+              x2={x2}
+              y2={y2}
+              stroke={color}
+              strokeWidth={guide.isAuxiliary ? 1.1 : 1.5}
+              strokeLinecap="round"
+            />
+            <polyline
+              points={`${hx1},${hy1} ${x2},${y2} ${hx2},${hy2}`}
+              fill="none"
+              stroke={color}
+              strokeWidth={guide.isAuxiliary ? 1.1 : 1.5}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            {!guide.isAuxiliary && guide.step !== undefined && (
+              <text
+                x={lx}
+                y={ly}
+                fill={color}
+                fontSize="10"
+                fontWeight="700"
+                textAnchor="middle"
+                dominantBaseline="central"
+              >
+                {guide.step}
+              </text>
+            )}
+          </g>
+        );
+      })}
+    </g>
+  );
+}
+
+function PropisiLetterCell({
+  glyph,
+  isUpper,
+  guides,
+  textClass,
+  label,
 }: {
-  dot?: StartPoint;
-  showMiddleLine?: boolean;
+  glyph: string;
+  isUpper: boolean;
+  guides: StrokeGuide[];
+  textClass: string;
+  label: string;
 }) {
-  // 65-degree slant from horizontal => dx = dy * cot(65 deg) ~= dy * 0.4663
-  // For height 100, dx = 46.63 (slanted right from bottom to top)
   const slantOffsets = [-30, -5, 20, 45, 70, 95];
 
   return (
-    <svg
-      viewBox="0 0 120 100"
-      preserveAspectRatio="none"
-      className="pointer-events-none absolute inset-0 h-full w-full"
-      aria-hidden="true"
-    >
-      {/* Horizontal ruled lines (Propisi standard) */}
-      <line
-        x1="0"
-        y1="22"
-        x2="120"
-        y2="22"
-        stroke="#CBD5E1"
-        strokeWidth="0.7"
-        strokeDasharray="2 2"
-        opacity="0.75"
-      />
-      {showMiddleLine && (
+    <div className="relative flex h-28 flex-col items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-950">
+      <svg
+        viewBox="0 0 120 100"
+        preserveAspectRatio="xMidYMid meet"
+        className="h-full w-full"
+        role="img"
+        aria-label={`Chữ viết tay ${glyph} với mũi tên hướng đi nét`}
+      >
+        {/* Horizontal ruled lines (Propisi standard) */}
+        <line
+          x1="0"
+          y1="22"
+          x2="120"
+          y2="22"
+          stroke="#CBD5E1"
+          strokeWidth="0.7"
+          strokeDasharray="2 2"
+          opacity="0.75"
+        />
         <line
           x1="0"
           y1="40"
@@ -110,60 +172,114 @@ function NotebookGridSvg({
           strokeWidth="0.8"
           opacity="0.75"
         />
-      )}
-      <line
-        x1="0"
-        y1="72"
-        x2="120"
-        y2="72"
-        stroke="#94A3B8"
-        strokeWidth="0.95"
-        opacity="0.9"
-      />
-      <line
-        x1="0"
-        y1="90"
-        x2="120"
-        y2="90"
-        stroke="#CBD5E1"
-        strokeWidth="0.7"
-        strokeDasharray="2 2"
-        opacity="0.75"
-      />
-
-      {/* 65-degree slant guide lines */}
-      {slantOffsets.map((xBottom) => (
         <line
-          key={xBottom}
-          x1={xBottom}
-          y1="100"
-          x2={xBottom + 46.63}
-          y2="0"
+          x1="0"
+          y1="72"
+          x2="120"
+          y2="72"
+          stroke="#94A3B8"
+          strokeWidth="0.95"
+          opacity="0.9"
+        />
+        <line
+          x1="0"
+          y1="90"
+          x2="120"
+          y2="90"
+          stroke="#CBD5E1"
+          strokeWidth="0.7"
+          strokeDasharray="2 2"
+          opacity="0.75"
+        />
+
+        {/* 65-degree slant guide lines */}
+        {slantOffsets.map((xBottom) => (
+          <line
+            key={xBottom}
+            x1={xBottom}
+            y1="100"
+            x2={xBottom + 46.63}
+            y2="0"
+            stroke="#CBD5E1"
+            strokeWidth="0.7"
+            opacity="0.7"
+          />
+        ))}
+
+        {/* Centered fixed-proportion RussianHandwriting glyph */}
+        <text
+          x="60"
+          y="54"
+          textAnchor="middle"
+          dominantBaseline="central"
+          fontSize={isUpper ? 54 : 48}
+          fontFamily='"RussianHandwriting", cursive, serif'
+          fill="currentColor"
+          className={textClass}
+        >
+          {glyph}
+        </text>
+
+        {/* Numbered stroke direction arrows */}
+        <StrokeArrowOverlay guides={guides} />
+      </svg>
+
+      <span className="pointer-events-none absolute bottom-1 right-1.5 text-[9px] font-semibold uppercase text-slate-400">
+        {label}
+      </span>
+    </div>
+  );
+}
+
+function SampleWordNotebook({ word }: { word: string }) {
+  const slantOffsets = [-30, -5, 20, 45, 70, 95, 120, 145];
+
+  return (
+    <div className="relative overflow-hidden rounded-xl border border-slate-200 bg-white px-3 py-2 text-center dark:border-slate-700 dark:bg-slate-950">
+      <svg
+        viewBox="0 0 180 60"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute inset-0 h-full w-full"
+        aria-hidden="true"
+      >
+        <line
+          x1="0"
+          y1="20"
+          x2="180"
+          y2="20"
           stroke="#CBD5E1"
           strokeWidth="0.7"
           opacity="0.7"
         />
-      ))}
-
-      {/* Starting pen red dot */}
-      {dot && (
-        <g>
-          <circle
-            cx={(dot.x / 100) * 120}
-            cy={dot.y}
-            r="3.2"
-            fill="#EF4444"
+        <line
+          x1="0"
+          y1="44"
+          x2="180"
+          y2="44"
+          stroke="#94A3B8"
+          strokeWidth="0.85"
+          opacity="0.8"
+        />
+        {slantOffsets.map((xBottom) => (
+          <line
+            key={xBottom}
+            x1={xBottom}
+            y1="60"
+            x2={xBottom + 28}
+            y2="0"
+            stroke="#CBD5E1"
+            strokeWidth="0.65"
+            opacity="0.65"
           />
-          <circle
-            cx={(dot.x / 100) * 120}
-            cy={dot.y}
-            r="5.5"
-            fill="#EF4444"
-            opacity="0.22"
-          />
-        </g>
-      )}
-    </svg>
+        ))}
+      </svg>
+      <span className="relative z-10 block text-[10px] uppercase tracking-wider text-slate-400">
+        Viết mẫu cả từ
+      </span>
+      <div className="relative z-10 font-handwriting text-2xl leading-tight text-slate-900 dark:text-white">
+        {word}
+      </div>
+    </div>
   );
 }
 
@@ -221,7 +337,7 @@ export function CyrillicScriptShowcase({
           </div>
 
           <div className="my-4 grid grid-cols-2 gap-2.5">
-            <div className="flex flex-col items-center justify-center rounded-xl border border-slate-200/80 bg-white py-3 dark:border-slate-700 dark:bg-slate-900">
+            <div className="flex h-28 flex-col items-center justify-center rounded-xl border border-slate-200/80 bg-white dark:border-slate-700 dark:bg-slate-900">
               <span className="text-[10px] font-medium uppercase text-slate-400">
                 Chữ Hoa
               </span>
@@ -229,7 +345,7 @@ export function CyrillicScriptShowcase({
                 {letter.upper}
               </span>
             </div>
-            <div className="flex flex-col items-center justify-center rounded-xl border border-slate-200/80 bg-white py-3 dark:border-slate-700 dark:bg-slate-900">
+            <div className="flex h-28 flex-col items-center justify-center rounded-xl border border-slate-200/80 bg-white dark:border-slate-700 dark:bg-slate-900">
               <span className="text-[10px] font-medium uppercase text-slate-400">
                 Chữ Thường
               </span>
@@ -261,7 +377,7 @@ export function CyrillicScriptShowcase({
           </div>
 
           <div className="my-4 grid grid-cols-2 gap-2.5">
-            <div className="flex flex-col items-center justify-center rounded-xl border border-amber-200/70 bg-white py-3 dark:border-amber-900/50 dark:bg-slate-900">
+            <div className="flex h-28 flex-col items-center justify-center rounded-xl border border-amber-200/70 bg-white dark:border-amber-900/50 dark:bg-slate-900">
               <span className="text-[10px] font-medium uppercase text-slate-400">
                 Chữ Hoa
               </span>
@@ -274,7 +390,7 @@ export function CyrillicScriptShowcase({
                 {letter.upper}
               </span>
             </div>
-            <div className="flex flex-col items-center justify-center rounded-xl border border-amber-200/70 bg-white py-3 dark:border-amber-900/50 dark:bg-slate-900">
+            <div className="flex h-28 flex-col items-center justify-center rounded-xl border border-amber-200/70 bg-white dark:border-amber-900/50 dark:bg-slate-900">
               <span className="text-[10px] font-medium uppercase text-slate-400">
                 Chữ Thường
               </span>
@@ -304,106 +420,48 @@ export function CyrillicScriptShowcase({
           </div>
         </div>
 
-        {/* Column 3: Propisi Handwriting + 65-degree Ruled Notebook SVG */}
+        {/* Column 3: Propisi Handwriting + Numbered Stroke Arrows */}
         <div className="flex flex-col justify-between rounded-2xl border border-indigo-200 bg-indigo-50/40 p-4 dark:border-indigo-900/60 dark:bg-indigo-950/20">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-1.5">
             <span className="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
               3. Viết tay (Про́писи)
             </span>
-            <span className="inline-flex items-center gap-1 rounded-md bg-white px-2 py-0.5 text-[10px] font-semibold text-slate-600 shadow-2xs dark:bg-slate-900 dark:text-slate-300">
-              <span className="h-2 w-2 rounded-full bg-red-500" aria-hidden="true" />
-              Điểm đặt bút • 65°
+            <span className="rounded-md bg-white px-2 py-0.5 text-[10px] font-semibold text-slate-600 shadow-2xs dark:bg-slate-900 dark:text-slate-300">
+              <span className="text-red-500">1→</span> Nét 1 •{" "}
+              <span className="text-blue-500">2→</span> Nét 2 •{" "}
+              <span className="text-emerald-500">3→</span> Nét 3 • 65°
             </span>
           </div>
 
           <div className="my-4 grid grid-cols-2 gap-2.5">
-            <div className="relative flex h-24 flex-col items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-950">
-              <NotebookGridSvg dot={letter.startDotUpper} />
-              <span className="relative z-10 font-handwriting text-5xl leading-none text-slate-900 dark:text-white">
-                {letter.upper}
-              </span>
-              <span className="absolute bottom-1 right-1.5 z-10 text-[9px] font-semibold uppercase text-slate-400">
-                Hoa
-              </span>
-            </div>
-
-            <div className="relative flex h-24 flex-col items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-950">
-              <NotebookGridSvg dot={letter.startDotLower} />
-              <span className="relative z-10 font-handwriting text-5xl leading-none text-indigo-700 dark:text-indigo-300">
-                {letter.lower}
-              </span>
-              <span className="absolute bottom-1 right-1.5 z-10 text-[9px] font-semibold uppercase text-slate-400">
-                Thường
-              </span>
-            </div>
+            <PropisiLetterCell
+              glyph={letter.upper}
+              isUpper={true}
+              guides={letter.strokeGuidesUpper}
+              textClass="text-slate-900 dark:text-white"
+              label="Hoa"
+            />
+            <PropisiLetterCell
+              glyph={letter.lower}
+              isUpper={false}
+              guides={letter.strokeGuidesLower}
+              textClass="text-indigo-700 dark:text-indigo-300"
+              label="Thường"
+            />
           </div>
 
-          <div className="relative overflow-hidden rounded-xl border border-slate-200 bg-white px-3 py-2 text-center dark:border-slate-700 dark:bg-slate-950">
-            <NotebookGridSvg showMiddleLine={false} />
-            <span className="relative z-10 block text-[10px] uppercase tracking-wider text-slate-400">
-              Viết mẫu cả từ
-            </span>
-            <div className="relative z-10 font-handwriting text-2xl leading-tight text-slate-900 dark:text-white">
-              {cleanSampleWord}
-            </div>
-          </div>
+          <SampleWordNotebook word={cleanSampleWord} />
         </div>
       </div>
 
-      {/* 6-Arrow Stroke Legend + 3 Instructional Sections below the 3 columns */}
-      <div className="mt-4 space-y-3">
-        <div
-          aria-label="Bảng chú giải ký hiệu mũi tên đi nét"
-          className="rounded-2xl border border-indigo-100 bg-indigo-50/40 p-3 dark:border-indigo-900/50 dark:bg-indigo-950/20"
-        >
-          <div className="mb-2 text-[11px] font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
-            Chú giải 6 ký hiệu mũi tên đi nét
-          </div>
-          <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-6">
-            {STROKE_ARROW_LEGEND.map((item) => (
-              <div
-                key={item.symbol}
-                className="flex items-center gap-1.5 rounded-xl border border-indigo-100/80 bg-white px-2.5 py-1.5 text-[11px] dark:border-indigo-900/60 dark:bg-slate-900"
-              >
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-indigo-600 font-mono text-xs font-bold text-white">
-                  {item.symbol}
-                </span>
-                <span className="truncate font-medium text-slate-700 dark:text-slate-200">
-                  {item.label}
-                </span>
-              </div>
-            ))}
-          </div>
+      {/* Single Full-Width Card below the 3 Columns */}
+      <div className="mt-4 w-full rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-800/40">
+        <div className="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">
+          Nhận diện mặt chữ (In vs Viết tay)
         </div>
-
-        <div className="grid gap-3 lg:grid-cols-3">
-          <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-800/40">
-            <div className="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">
-              Nhận diện mặt chữ (In vs Viết tay)
-            </div>
-            <p className="mt-1.5 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
-              {letter.visualDiffVi}
-            </p>
-          </div>
-
-          <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-800/40">
-            <div className="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
-              Cách đi nét Chữ Hoa ({letter.upper})
-            </div>
-            <p className="mt-1.5 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
-              {letter.strokeOrderUpperVi}
-            </p>
-          </div>
-
-          <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-800/40">
-            <div className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
-              Cách đi nét Chữ Thường ({letter.lower})
-            </div>
-            <p className="mt-1.5 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
-              {letter.strokeOrderLowerVi}
-            </p>
-          </div>
-        </div>
+        <p className="mt-1.5 text-xs leading-relaxed text-slate-700 dark:text-slate-300 sm:text-sm">
+          {letter.visualDiffVi}
+        </p>
       </div>
     </section>
   );
@@ -438,7 +496,6 @@ export function CyrillicScriptHandbook() {
 
       {isOpen && (
         <div className="mt-5 space-y-5">
-          {/* Why book italic looks like handwriting */}
           <div className="rounded-2xl border border-indigo-100 bg-indigo-50/50 p-4 dark:border-indigo-900/60 dark:bg-indigo-950/25">
             <h3 className="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
               1. Tại sao chữ in nghiêng trong sách báo Nga lại giống chữ viết tay?
@@ -449,7 +506,6 @@ export function CyrillicScriptHandbook() {
             </p>
           </div>
 
-          {/* 8 Most Confusing Pairs Table */}
           <div>
             <h3 className="mb-2.5 text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
               2. Bảng tóm tắt 8 cặp chữ dễ đọc nhầm nhất khi đọc truyện &amp; viết tay
@@ -499,7 +555,6 @@ export function CyrillicScriptHandbook() {
             </div>
           </div>
 
-          {/* 65-degree slant + Upper/Lower connections */}
           <div className="grid gap-3.5 md:grid-cols-2">
             <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-800/40">
               <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">

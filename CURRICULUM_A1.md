@@ -10,18 +10,19 @@
 - Phông viết tay tiếng Nga cục bộ: `MarckScript-Cyrillic.woff2` và `MarckScript-Latin.woff2` lưu tại `public/fonts/`, khai báo qua `@font-face` (`font-family: "RussianHandwriting"`) trong `app/globals.css`.
 - Không sử dụng font CDN bên ngoài, đảm bảo tuân thủ tuyệt đối `Content-Security-Policy: font-src 'self' data:` và hoạt động 100% khi PWA Offline.
 
-### 1.2. Hệ thống 3 mặt chữ & 6 ký hiệu mũi tên đi nét
+### 1.2. Hệ thống 3 mặt chữ & Chỉ dẫn Vector trực quan trên Vở ô ly 65°
 1. **Chữ in thẳng (Sans-serif):** Biển báo, giao diện web, sách giáo khoa cơ bản.
 2. **Chữ in nghiêng báo chí & sách truyện (Serif Italic — Georgia / Times New Roman):** Lời thoại, trích dẫn văn học, báo chí Nga.
-3. **Chữ viết tay chuẩn Nga (Про́писи):** Viết trên vở ô ly chuẩn nghiêng 65° với điểm đặt bút đỏ (`#EF4444`).
+3. **Chữ viết tay chuẩn Nga (Про́писи):** Đặt cố định chính giữa khung lưới `viewBox="0 0 120 100"` (`x="60"`, `y="54"`, `fontSize="54"` cho chữ Hoa và `fontSize="48"` cho chữ Thường) trên nền kẻ ngang + đường nghiêng **65°** (`#CBD5E1`).
 
-**Bảng chú giải 6 ký hiệu mũi tên đi nét:**
-- `↘`: Kéo xiên xuống
-- `↗`: Hất xiên lên
-- `↻`: Lượn vòng thuận chiều kim đồng hồ
-- `↺`: Lượn vòng ngược chiều kim đồng hồ
-- `↳`: Đá móc nối sang phải kết thúc nét
-- `↲`: Uốn móc sang trái
+**Quy ước nhãn số & mũi tên vector (`strokeGuidesUpper` / `strokeGuidesLower`):**
+- Nhãn số `1`, `2`, `3`, `4` (`fontSize="10"`, in đậm) đặt cách mép chữ ~6px kèm mũi tên thẳng ngắn (`11px`, nét `1.5px`) chỉ hướng đi ban đầu của ngòi bút:
+  - `1→` Nét 1: Đỏ (`#EF4444`)
+  - `2→` Nét 2: Xanh dương (`#3B82F6`)
+  - `3→` Nét 3: Xanh lá (`#10B981`)
+  - `4→` Nét 4: Vàng (`#F59E0B`)
+- Các chữ viết liền 1 mạch có điểm đá móc nối hoặc vòng khuyết quan trọng ở cuối (`р` thường đá móc phải; `д, з, у, ц, щ` có vòng khuyết/móc dưới) bổ sung thêm 1 mũi tên phụ mảnh màu đỏ (`#EF4444`, không lặp lại số `1`).
+- Giao diện hiển thị gọn 1 thẻ duy nhất **Nhận diện mặt chữ (In vs Viết tay)** trải ngang `w-full` bên dưới 3 cột đối chiếu.
 
 ### 1.3. Quy tắc 8 cặp chữ dễ đọc nhầm & Nối nét
 - `Т т` → `m`; `Д д` → `D / g`; `И и / Й й` → `u / ŭ`; `П п` → `n`; `Г г` → `r` ngược; `З з` → số `3`; `Л / М / Я` → nét móc đầu bắt buộc ở chân trái (nối dưới); `Ш / Щ / Ц` → phân biệt số cột đứng & vòng thắt dưới dòng (`ц`, `щ`).
