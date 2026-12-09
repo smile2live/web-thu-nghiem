@@ -11,6 +11,15 @@ interface CyrillicScriptShowcaseProps {
   speakingKey: string | null;
 }
 
+const STROKE_ARROW_LEGEND = [
+  { symbol: "↘", label: "Kéo xiên xuống" },
+  { symbol: "↗", label: "Hất xiên lên" },
+  { symbol: "↻", label: "Lượn vòng thuận KĐH" },
+  { symbol: "↺", label: "Lượn vòng ngược KĐH" },
+  { symbol: "↳", label: "Đá móc nối sang phải" },
+  { symbol: "↲", label: "Uốn móc sang trái" },
+] as const;
+
 const HANDBOOK_CONFUSING_PAIRS = [
   {
     pair: "Т т",
@@ -341,33 +350,59 @@ export function CyrillicScriptShowcase({
         </div>
       </div>
 
-      {/* 3 Instructional Sections below the 3 columns */}
-      <div className="mt-4 grid gap-3 lg:grid-cols-3">
-        <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-800/40">
-          <div className="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">
-            Nhận diện mặt chữ (In vs Viết tay)
+      {/* 6-Arrow Stroke Legend + 3 Instructional Sections below the 3 columns */}
+      <div className="mt-4 space-y-3">
+        <div
+          aria-label="Bảng chú giải ký hiệu mũi tên đi nét"
+          className="rounded-2xl border border-indigo-100 bg-indigo-50/40 p-3 dark:border-indigo-900/50 dark:bg-indigo-950/20"
+        >
+          <div className="mb-2 text-[11px] font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
+            Chú giải 6 ký hiệu mũi tên đi nét
           </div>
-          <p className="mt-1.5 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
-            {letter.visualDiffVi}
-          </p>
+          <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-6">
+            {STROKE_ARROW_LEGEND.map((item) => (
+              <div
+                key={item.symbol}
+                className="flex items-center gap-1.5 rounded-xl border border-indigo-100/80 bg-white px-2.5 py-1.5 text-[11px] dark:border-indigo-900/60 dark:bg-slate-900"
+              >
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-indigo-600 font-mono text-xs font-bold text-white">
+                  {item.symbol}
+                </span>
+                <span className="truncate font-medium text-slate-700 dark:text-slate-200">
+                  {item.label}
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-800/40">
-          <div className="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
-            Cách đi nét Chữ Hoa ({letter.upper})
+        <div className="grid gap-3 lg:grid-cols-3">
+          <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-800/40">
+            <div className="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">
+              Nhận diện mặt chữ (In vs Viết tay)
+            </div>
+            <p className="mt-1.5 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
+              {letter.visualDiffVi}
+            </p>
           </div>
-          <p className="mt-1.5 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
-            {letter.strokeOrderUpperVi}
-          </p>
-        </div>
 
-        <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-800/40">
-          <div className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
-            Cách đi nét Chữ Thường ({letter.lower})
+          <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-800/40">
+            <div className="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
+              Cách đi nét Chữ Hoa ({letter.upper})
+            </div>
+            <p className="mt-1.5 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
+              {letter.strokeOrderUpperVi}
+            </p>
           </div>
-          <p className="mt-1.5 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
-            {letter.strokeOrderLowerVi}
-          </p>
+
+          <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-800/40">
+            <div className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+              Cách đi nét Chữ Thường ({letter.lower})
+            </div>
+            <p className="mt-1.5 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
+              {letter.strokeOrderLowerVi}
+            </p>
+          </div>
         </div>
       </div>
     </section>

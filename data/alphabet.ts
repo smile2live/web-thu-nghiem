@@ -38,9 +38,9 @@ export const RUSSIAN_ALPHABET: RussianLetter[] = [
     visualDiffVi:
       "Nhóm giữ nguyên khung chữ ở cả 3 mặt chữ. Lưu ý chữ thường 'а' viết tay có dạng bầu dục nối nét phải (khác kiểu chữ 'а' hai tầng trên một số phông in).",
     strokeOrderUpperVi:
-      "Nét 1: Đặt bút ở góc dưới trái (chân chữ), kéo thẳng xiên lên đỉnh trên rồi kéo thẳng xuống chân phải -> Nét 2: Đặt bút ngang giữa thân trái, lượn vòng cung nhẹ cắt hai nét xiên.",
+      "1 (Đặt bút góc dưới trái, ↗ kéo xiên lên đỉnh -> ↘ kéo xiên xuống chân phải ↳) -> 2 (Từ giữa thân trái, ↺ lượn cung nhẹ cắt ngang qua phải)",
     strokeOrderLowerVi:
-      "Nét 1: Đặt bút phía trên bên phải vòng bầu dục, lượn ngược chiều kim đồng hồ tạo hình bầu dục khép kín -> Nét 2: Kéo thẳng xuống chạm dòng kẻ dưới rồi hất nhẹ nét nối phải.",
+      "1 (Đặt bút trên phải thân bầu dục, ↺ lượn vòng bầu dục khép kín) -> 2 (Từ đỉnh phải ↘ kéo xuống chạm đáy -> ↳ đá móc nối sang phải)",
     startDotUpper: { x: 26, y: 74 },
     startDotLower: { x: 64, y: 40 },
   },
@@ -57,9 +57,9 @@ export const RUSSIAN_ALPHABET: RussianLetter[] = [
     visualDiffVi:
       "Chữ Hoa 'Б' giữ nguyên khung vuông có mái lượn; chữ Thường 'б' viết tay thay đổi rõ rệt so với chữ in (viết như vòng tròn nhỏ có cổ vươn cao lên trên và uốn mũ cong sang phải).",
     strokeOrderUpperVi:
-      "Nét 1: Đặt bút ở đỉnh trái, kéo thẳng xuống đáy rồi lượn vòng bụng tròn sang phải khép kín -> Nét 2: Đặt bút lại đỉnh trái, lượn mái ngang lượn sóng sang phải.",
+      "1 (Đặt bút đỉnh trái, ↘ kéo xuống đáy -> ↺ lượn bụng tròn phải khép kín) -> 2 (Từ đỉnh trái, ↳ lượn mái sóng ngang sang phải)",
     strokeOrderLowerVi:
-      "Nét 1: Đặt bút phía trên bên phải vòng tròn dưới, viết vòng bầu dục ngược chiều kim đồng hồ -> Nét 2: Đưa liền nét thẳng xiên lên cao hơn dòng chữ rồi uốn cong mũ nhẹ sang phải.",
+      "1 (Đặt bút trên phải thân chữ, ↺ lượn vòng tròn khép kín) -> 2 (Đưa liền ↗ xiên lên vượt dòng trên -> ↳ uốn mũ cong sang phải)",
     startDotUpper: { x: 35, y: 24 },
     startDotLower: { x: 62, y: 42 },
   },
@@ -76,9 +76,9 @@ export const RUSSIAN_ALPHABET: RussianLetter[] = [
     visualDiffVi:
       "Thuộc nhóm giữ nguyên khung chữ cơ bản, nhưng chữ thường 'в' viết tay vươn vòng thắt cao vượt lên trên dòng chữ (trông giống số 8 nghiêng hoặc chữ 'b' đóng bụng).",
     strokeOrderUpperVi:
-      "Nét 1: Đặt bút ở đỉnh trái, kéo thẳng xuống đáy -> Nét 2: Vòng lên đỉnh, lượn hai bụng cong nối tiếp bên phải (bụng trên nhỏ, bụng dưới rộng hơn).",
+      "1 (Đặt bút đỉnh trái, ↘ kéo xuống đáy -> ↲ uốn móc trái) -> 2 (Từ đỉnh trái, ↻ lượn bụng trên nhỏ -> ↻ nối tiếp bụng dưới rộng sang trái)",
     strokeOrderLowerVi:
-      "Nét 1: Đặt bút từ giữa thân chữ, đưa xiên lên cao vượt dòng trên, vòng sang trái tạo khuyết trên rồi kéo thẳng xuống đáy -> Nét 2: Lượn vòng tròn nhỏ ở nửa dưới thân chữ để khép nét.",
+      "1 (Đặt bút giữa thân, ↗ đưa xiên vượt dòng trên -> ↺ vòng khuyết trái -> ↘ kéo xuống đáy) -> 2 (↺ lượn vòng tròn nhỏ nửa dưới khép kín -> ↳ đá móc nối sang phải)",
     startDotUpper: { x: 36, y: 24 },
     startDotLower: { x: 38, y: 55 },
   },
@@ -95,9 +95,9 @@ export const RUSSIAN_ALPHABET: RussianLetter[] = [
     visualDiffVi:
       "Biến dạng mạnh ở chữ in nghiêng & viết tay! Chữ in thẳng là góc vuông 'Г г', nhưng chữ thường 'г' in nghiêng sách báo và viết tay uốn mềm thành hình chữ 'r' ngược rất dễ đọc nhầm.",
     strokeOrderUpperVi:
-      "Nét 1: Đặt bút từ gần đỉnh trên, kéo thẳng xuống chân chữ rồi lượn móc nhỏ sang trái -> Nét 2: Đặt bút phía trên, lượn mái ngang mềm mại sang phải.",
+      "1 (Đặt bút gần đỉnh trên, ↘ kéo xuống đáy -> ↲ uốn móc tròn sang trái) -> 2 (Đặt bút phía trên trái, ↳ lượn mái ngang mềm sang phải)",
     strokeOrderLowerVi:
-      "Nét 1: Đặt bút từ nửa dưới bên trái, đưa cong lên chạm dòng trên, uốn võng xuống chạm dòng dưới rồi hất nhẹ nét nối phải (nét móc hai đầu).",
+      "1 (Đặt bút dưới trái, ↗ lượn cong chạm dòng trên -> ↘ kéo xuống đáy -> ↳ đá móc nối sang phải)",
     startDotUpper: { x: 40, y: 26 },
     startDotLower: { x: 30, y: 52 },
   },
@@ -114,9 +114,9 @@ export const RUSSIAN_ALPHABET: RussianLetter[] = [
     visualDiffVi:
       "Biến dạng hoàn toàn! Chữ Hoa 'Д' viết tay giống chữ 'D' Latinh; chữ Thường 'д' trong sách báo in nghiêng và viết tay có vòng khuyết thòng xuống dưới dòng trông giống hệt chữ 'g' Latinh.",
     strokeOrderUpperVi:
-      "Nét 1: Đặt bút từ đỉnh trên, kéo thẳng xuống đáy, thắt vòng nhỏ ở góc chân trái -> Nét 2: Lượn vòng cung lớn sang phải vòng lên đỉnh trên tạo dáng chữ D viết tay.",
+      "1 (Đặt bút đỉnh trên, ↘ kéo xuống đáy -> ↺ thắt vòng nhỏ góc chân trái) -> 2 (↻ lượn vòng cung rộng phải lên đỉnh trên tạo dáng chữ D)",
     strokeOrderLowerVi:
-      "Nét 1: Đặt bút viết vòng bầu dục giống chữ 'а' -> Nét 2: Kéo thẳng xuống sâu dưới dòng kẻ dưới, lượn vòng khuyết bên trái rồi đưa chéo lên cắt tại dòng dưới tạo nét nối.",
+      "1 (Đặt bút trên phải, ↺ lượn bầu dục khép kín như 'а') -> 2 (↘ kéo thẳng xuống sâu dưới dòng phụ -> ↺ lượn vòng khuyết trái dưới dòng -> ↗ hất xiên cắt dòng đáy ↳ nối phải)",
     startDotUpper: { x: 42, y: 24 },
     startDotLower: { x: 64, y: 40 },
   },
@@ -133,9 +133,9 @@ export const RUSSIAN_ALPHABET: RussianLetter[] = [
     visualDiffVi:
       "Nhóm giữ nguyên khung chữ: chữ Hoa 'Е' viết tay uốn tròn hai vòng cung như số 3 ngược; chữ Thường 'е' viết tay giống hệt chữ 'e' viết tay Latinh.",
     strokeOrderUpperVi:
-      "Nét 1: Đặt bút từ phía trên bên phải, lượn nửa vòng cung trên mở sang phải -> Nét 2: Từ eo giữa, lượn tiếp nửa vòng cung dưới rộng hơn và hất nhẹ lên.",
+      "1 (Đặt bút trên phải, ↺ lượn nửa vòng cung trên mở sang phải vào eo giữa) -> 2 (↺ lượn tiếp nửa vòng cung dưới rộng hơn -> ↗ hất nhẹ sang phải)",
     strokeOrderLowerVi:
-      "Nét 1: Đặt bút ở khoảng 1/3 dưới dòng chữ, đưa chéo lên trên, vòng sang trái tạo khuyết nhỏ rồi kéo xuống chạm đáy và hất nhẹ nét nối phải.",
+      "1 (Đặt bút 1/3 dưới trái, ↗ đưa xiên lên đỉnh -> ↺ vòng khuyết trái -> ↘ kéo xuống đáy -> ↳ đá móc nối sang phải)",
     startDotUpper: { x: 64, y: 26 },
     startDotLower: { x: 34, y: 60 },
   },
@@ -152,9 +152,9 @@ export const RUSSIAN_ALPHABET: RussianLetter[] = [
     visualDiffVi:
       "Khung chữ giống hệt 'Е е' kèm 2 dấu chấm phía trên. Lưu ý trong tiểu thuyết và báo chí Nga thường lược 2 dấu chấm (in thành 'е'), chỉ giữ lại khi tránh hiểu nhầm nghĩa.",
     strokeOrderUpperVi:
-      "Nét 1–2: Viết liền hai vòng cung như chữ Hoa 'Е' -> Nét 3: Nhấc bút chấm hai chấm tròn cân đối ngay phía trên đỉnh.",
+      "1 (Đặt bút trên phải, ↺ lượn nửa vòng cung trên -> ↺ nối vòng cung dưới mở phải) -> 2 (Nhấc bút chấm 2 dấu chấm tròn cân đối phía trên đỉnh)",
     strokeOrderLowerVi:
-      "Nét 1: Viết liền một nét khuyết nhỏ như chữ thường 'е' -> Nét 2: Sau khi viết xong cả từ mới nhấc bút chấm hai chấm nhỏ phía trên.",
+      "1 (Đặt bút 1/3 dưới trái, ↗ lên đỉnh -> ↺ vòng khuyết trái -> ↘ xuống đáy -> ↳ đá móc nối sang phải) -> 2 (Sau khi viết xong từ, chấm 2 chấm nhỏ phía trên)",
     startDotUpper: { x: 64, y: 28 },
     startDotLower: { x: 34, y: 60 },
   },
@@ -171,9 +171,9 @@ export const RUSSIAN_ALPHABET: RussianLetter[] = [
     visualDiffVi:
       "Giữ nguyên cấu trúc đối xứng 3 phần (hai cánh cong úp lưng vào trục thẳng giữa) ở cả chữ in và chữ viết tay, khác với 6 nét thẳng rời nhau khi nhìn bản in cứng.",
     strokeOrderUpperVi:
-      "Nét 1: Đặt bút bên trái, viết vòng cung mở sang trái (như 'с' ngược) rồi đưa chéo lên đỉnh giữa -> Nét 2: Kéo thẳng trục giữa xuống đáy -> Nét 3: Đưa lên viết vòng cung phải (như 'с').",
+      "1 (Đặt bút trên trái, ↻ lượn vòng cung trái -> ↗ hất xiên lên đỉnh giữa) -> 2 (↘ kéo trục thẳng giữa xuống đáy) -> 3 (↗ lên giữa -> ↺ lượn vòng cung phải -> ↳ đá móc nối phải)",
     strokeOrderLowerVi:
-      "Nét 1: Viết vòng cung trái từ trên xuống rồi hất chéo lên giữa -> Nét 2: Kéo trục thẳng giữa -> Nét 3: Viết vòng cung phải chạm vào trục giữa và hất nét nối phải.",
+      "1 (Đặt bút trên trái, ↻ lượn vòng cung trái -> ↗ hất xiên lên đỉnh giữa) -> 2 (↘ kéo trục giữa xuống đáy) -> 3 (↗ lên giữa -> ↺ lượn vòng cung phải -> ↳ đá móc nối sang phải)",
     startDotUpper: { x: 26, y: 30 },
     startDotLower: { x: 28, y: 44 },
   },
@@ -190,9 +190,9 @@ export const RUSSIAN_ALPHABET: RussianLetter[] = [
     visualDiffVi:
       "Nhóm dễ nhầm nét: Cả chữ in và chữ viết tay đều trông giống số 3! Điểm cần lưu ý là chữ thường 'з' viết tay kéo vòng khuyết dài thòng xuống dưới dòng kẻ (khác với chữ thường in).",
     strokeOrderUpperVi:
-      "Nét 1: Đặt bút ở góc trên trái, lượn vòng cung nhỏ phía trên vào giữa -> Nét 2: Lượn tiếp vòng cung lớn hơn ở nửa dưới mở sang trái.",
+      "1 (Đặt bút trên trái, ↻ lượn vòng cung nhỏ nửa trên vào eo giữa) -> 2 (↻ lượn vòng cung lớn hơn nửa dưới -> ↲ uốn móc sang trái)",
     strokeOrderLowerVi:
-      "Nét 1: Đặt bút phía trên trái, viết nửa vòng cung trên nhỏ -> Nét 2: Kéo xuống sâu dưới dòng kẻ dưới, lượn vòng khuyết sang trái rồi đưa chéo lên cắt dòng dưới tạo nét nối.",
+      "1 (Đặt bút trên trái, ↻ lượn vòng cung nhỏ nửa trên) -> 2 (↘ kéo xuống sâu dưới dòng phụ -> ↺ lượn vòng khuyết trái dưới dòng -> ↗ hất xiên cắt dòng đáy ↳ nối phải)",
     startDotUpper: { x: 36, y: 26 },
     startDotLower: { x: 36, y: 42 },
   },
@@ -209,9 +209,9 @@ export const RUSSIAN_ALPHABET: RussianLetter[] = [
     visualDiffVi:
       "Biến dạng hoàn toàn ở chữ thường in nghiêng & viết tay! Chữ in thẳng 'и' có gạch chéo đi lên, nhưng trong sách báo in nghiêng và viết tay 'и' lượn võng đáy giống hệt chữ 'u' Latinh.",
     strokeOrderUpperVi:
-      "Nét 1: Đặt bút ở đỉnh trái, kéo xuống uốn võng đáy lên đỉnh phải -> Nét 2: Từ đỉnh phải kéo thẳng xuống đáy và hất nhẹ nét móc nối phải.",
+      "1 (Đặt bút đỉnh trái, ↘ kéo xuống đáy -> ↺ lượn võng lên đỉnh phải) -> 2 (Từ đỉnh phải ↘ kéo xuống đáy -> ↳ đá móc nối sang phải)",
     strokeOrderLowerVi:
-      "Nét 1: Đặt bút ở đỉnh trái dòng chữ, kéo thẳng xuống đáy, lượn cong lên đỉnh phải -> Nét 2: Kéo thẳng xuống đáy và hất nhẹ nét nối phải.",
+      "1 (Đặt bút đỉnh trái, ↘ kéo xuống đáy -> ↺ lượn võng lên đỉnh phải) -> 2 (Từ đỉnh phải ↘ kéo xuống đáy -> ↳ đá móc nối sang phải)",
     startDotUpper: { x: 34, y: 24 },
     startDotLower: { x: 34, y: 40 },
   },
@@ -228,9 +228,9 @@ export const RUSSIAN_ALPHABET: RussianLetter[] = [
     visualDiffVi:
       "Giống hệt chữ 'И и' viết tay (chữ thường trông như chữ 'u' Latinh) nhưng có thêm dấu mũ vòng cung ngắn (кра́тка) phía trên đỉnh.",
     strokeOrderUpperVi:
-      "Nét 1–2: Viết giống chữ Hoa 'И' -> Nét 3: Nhấc bút viết dấu mũ vòng cung ngắn mở lên trên ngay phía trên đỉnh.",
+      "1 (Đặt bút đỉnh trái, ↘ kéo xuống đáy -> ↺ lượn lên đỉnh phải) -> 2 (↘ kéo xuống đáy -> ↳ đá móc nối sang phải) -> 3 (Nhấc bút ↺ viết mũ vòng cung ngắn phía trên)",
     strokeOrderLowerVi:
-      "Nét 1–2: Viết giống chữ thường 'и' -> Nét 3: Viết xong cả từ mới nhấc bút đặt dấu mũ vòng cung ngắn phía trên.",
+      "1 (↘ kéo xuống đáy -> ↺ lượn lên đỉnh phải) -> 2 (↘ kéo xuống đáy -> ↳ đá móc nối sang phải) -> 3 (Nhấc bút ↺ đặt mũ vòng cung ngắn phía trên)",
     startDotUpper: { x: 34, y: 28 },
     startDotLower: { x: 34, y: 42 },
   },
@@ -247,9 +247,9 @@ export const RUSSIAN_ALPHABET: RussianLetter[] = [
     visualDiffVi:
       "Giữ nguyên khung chữ ở cả 3 mặt chữ. Lưu ý chữ thường 'к' viết tay nằm gọn trong chiều cao dòng chữ nhỏ (không vươn cao nét đứng như chữ 'k' Latinh).",
     strokeOrderUpperVi:
-      "Nét 1: Đặt bút đỉnh trái, kéo thẳng xuống đáy, lượn móc nhỏ sang trái -> Nét 2: Đặt bút phía trên bên phải, lượn vào eo giữa rồi đá chân xiên xuống đáy phải.",
+      "1 (Đặt bút đỉnh trái, ↘ kéo xuống đáy -> ↲ uốn móc nhỏ sang trái) -> 2 (Từ trên phải ↙ lượn vào eo giữa -> ↘ đá chân xiên xuống đáy phải -> ↳ móc nối phải)",
     strokeOrderLowerVi:
-      "Nét 1: Đặt bút ở đỉnh trái, kéo thẳng xuống đáy -> Nét 2: Đưa nhẹ lên giữa thân, lượn vòng nhỏ sang phải rồi kéo móc xuống chạm đáy tạo nét nối.",
+      "1 (Đặt bút đỉnh trái, ↘ kéo xuống đáy) -> 2 (↗ đưa lên giữa thân -> ↻ lượn móc nhỏ sang phải -> ↘ kéo xuống đáy -> ↳ đá móc nối sang phải)",
     startDotUpper: { x: 36, y: 24 },
     startDotLower: { x: 34, y: 40 },
   },
@@ -266,9 +266,9 @@ export const RUSSIAN_ALPHABET: RussianLetter[] = [
     visualDiffVi:
       "Nhóm có nét móc nối đầu bắt buộc! Chữ in thẳng có khung vuông/nhọn, nhưng khi viết tay bắt buộc khởi đầu bằng nét móc tròn nhỏ ở chân trái (luôn dùng nối dưới khi viết liền với chữ trước).",
     strokeOrderUpperVi:
-      "Nét 1: Đặt bút gần chân trái, lượn móc tròn nhỏ rồi kéo thẳng xiên lên đỉnh trên -> Nét 2: Từ đỉnh kéo thẳng xuống chân phải và hất nhẹ nét nối.",
+      "1 (Đặt bút chân trái, ↺ lượn móc mở đầu -> ↗ kéo xiên lên đỉnh trên) -> 2 (Từ đỉnh ↘ kéo thẳng xuống chân phải -> ↳ đá móc nối sang phải)",
     strokeOrderLowerVi:
-      "Nét 1: Đặt bút ở góc dưới trái (nét móc đầu bắt buộc), lượn cong lên chạm dòng trên -> Nét 2: Kéo thẳng xuống dòng dưới và hất nhẹ nét nối phải.",
+      "1 (Đặt bút chân trái, ↺ lượn móc mở đầu -> ↗ kéo xiên lên đỉnh dòng) -> 2 (Từ đỉnh ↘ kéo xuống đáy -> ↳ đá móc nối sang phải)",
     startDotUpper: { x: 24, y: 72 },
     startDotLower: { x: 26, y: 70 },
   },
@@ -285,9 +285,9 @@ export const RUSSIAN_ALPHABET: RussianLetter[] = [
     visualDiffVi:
       "Nhóm có nét móc đầu bắt buộc! 'М м' viết tay luôn bắt đầu bằng móc tròn nhỏ ở chân trái rồi vươn lên hai đỉnh nhọn — rất khác chữ 'm' Latinh (trong tiếng Nga dáng 'm' là chữ 'т'!).",
     strokeOrderUpperVi:
-      "Nét 1: Đặt bút ở chân trái, lượn móc nhỏ lên đỉnh 1 -> Nét 2: Kéo xuống giữa lượn lên đỉnh 2 -> Nét 3: Kéo thẳng xuống chân phải và hất nét nối.",
+      "1 (Đặt bút chân trái, ↺ lượn móc mở đầu -> ↗ lên đỉnh 1) -> 2 (↘ kéo xuống đáy giữa -> ↗ lên đỉnh 2) -> 3 (↘ kéo xuống chân phải -> ↳ đá móc nối sang phải)",
     strokeOrderLowerVi:
-      "Nét 1: Đặt bút ở chân trái lượn móc tròn nhỏ lên đỉnh 1 -> Nét 2: Kéo xuống đáy lượn lên đỉnh 2 -> Nét 3: Kéo xuống đáy và hất nhẹ nét nối phải.",
+      "1 (Đặt bút chân trái, ↺ lượn móc mở đầu -> ↗ lên đỉnh 1) -> 2 (↘ kéo xuống đáy giữa -> ↗ lên đỉnh 2) -> 3 (↘ kéo xuống chân phải -> ↳ đá móc nối sang phải)",
     startDotUpper: { x: 22, y: 72 },
     startDotLower: { x: 24, y: 70 },
   },
@@ -304,9 +304,9 @@ export const RUSSIAN_ALPHABET: RussianLetter[] = [
     visualDiffVi:
       "Giữ nguyên khung chữ giống chữ 'H' in, nhưng khi viết tay chữ thường 'н' không nhấc bút mà đưa nét từ chân trái lên giữa thân, thắt vòng hoặc lượn ngang sang đỉnh cột phải.",
     strokeOrderUpperVi:
-      "Nét 1: Đặt bút ở đỉnh trái kéo thẳng xuống đáy -> Nét 2: Đặt bút đỉnh phải kéo thẳng xuống đáy -> Nét 3: Viết nét ngang nối giữa hai cột.",
+      "1 (Đặt bút đỉnh trái, ↘ kéo xuống đáy -> ↲ uốn móc nhỏ) -> 2 (Đặt bút đỉnh phải, ↘ kéo xuống đáy -> ↳ móc nối) -> 3 (Từ giữa cột trái ↳ lượn thanh ngang nối cột phải)",
     strokeOrderLowerVi:
-      "Nét 1: Đặt bút ở đỉnh trái kéo thẳng xuống đáy -> Nét 2: Đưa ngược lên giữa thân, lượn ngang lên đỉnh cột phải -> Nét 3: Kéo xuống đáy và hất nét nối phải.",
+      "1 (Đặt bút đỉnh trái, ↘ kéo xuống đáy) -> 2 (↗ đưa lên giữa thân -> ↻ lượn vòng nối lên đỉnh phải) -> 3 (↘ kéo xuống đáy -> ↳ đá móc nối sang phải)",
     startDotUpper: { x: 34, y: 24 },
     startDotLower: { x: 34, y: 40 },
   },
@@ -323,9 +323,9 @@ export const RUSSIAN_ALPHABET: RussianLetter[] = [
     visualDiffVi:
       "Giữ nguyên khung bầu dục ở cả in thẳng, in nghiêng và viết tay. Khi viết tay từ dài, chữ thường 'о' dùng nối nét trên (vòng mái nhỏ) hoặc nối nét dưới tùy chữ đứng sau.",
     strokeOrderUpperVi:
-      "Nét 1: Đặt bút hơi lệch phải dưới đỉnh trên, lượn vòng bầu dục ngược chiều kim đồng hồ khép kín tại đỉnh.",
+      "1 (Đặt bút lệch phải dưới đỉnh trên, ↺ lượn vòng bầu dục khép kín tại đỉnh)",
     strokeOrderLowerVi:
-      "Nét 1: Đặt bút phía trên bên phải vòng tròn, lượn bầu dục ngược chiều kim đồng hồ khép kín -> Nét 2: Đưa nét nối trên hoặc vòng nối dưới sang chữ tiếp theo.",
+      "1 (Đặt bút trên phải, ↺ lượn bầu dục khép kín) -> 2 (↻ lượn mái nhỏ nối trên hoặc ↳ vòng nối dưới sang phải)",
     startDotUpper: { x: 60, y: 28 },
     startDotLower: { x: 62, y: 42 },
   },
@@ -342,9 +342,9 @@ export const RUSSIAN_ALPHABET: RussianLetter[] = [
     visualDiffVi:
       "Biến dạng hoàn toàn ở chữ thường! Chữ in thẳng 'п' là khung cổng vuông, nhưng trong sách báo in nghiêng và chữ viết tay, 'п' uốn vòm đỉnh giống hệt chữ 'n' Latinh.",
     strokeOrderUpperVi:
-      "Nét 1: Đặt bút đỉnh trái kéo thẳng xuống đáy -> Nét 2: Đặt bút đỉnh phải kéo thẳng xuống đáy -> Nét 3: Viết mái ngang uốn nhẹ phía trên đỉnh.",
+      "1 (Đặt bút đỉnh trái, ↘ kéo xuống đáy -> ↲ uốn móc trái) -> 2 (Đặt bút đỉnh phải, ↘ kéo xuống đáy -> ↳ móc nối phải) -> 3 (Từ trên trái ↳ lượn mái ngang qua phải)",
     strokeOrderLowerVi:
-      "Nét 1: Đặt bút ở đỉnh trái kéo thẳng xuống đáy -> Nét 2: Đưa ngược lên đỉnh trái, lượn cầu vòm sang đỉnh phải rồi kéo thẳng xuống đáy và hất nét nối (giống chữ 'n').",
+      "1 (Đặt bút đỉnh trái, ↘ kéo xuống đáy) -> 2 (↗ đưa ngược lên đỉnh trái -> ↻ lượn vòm cầu sang đỉnh phải -> ↘ kéo xuống đáy -> ↳ đá móc nối sang phải)",
     startDotUpper: { x: 34, y: 24 },
     startDotLower: { x: 34, y: 40 },
   },
@@ -361,9 +361,9 @@ export const RUSSIAN_ALPHABET: RussianLetter[] = [
     visualDiffVi:
       "Giữ nguyên khung chữ giống chữ 'P p' Latinh ở cả 3 mặt chữ. Chữ thường 'р' viết tay kéo chân sổ thẳng xuống sâu dưới dòng kẻ trước khi vòng lên viết mái cong bên phải.",
     strokeOrderUpperVi:
-      "Nét 1: Đặt bút đỉnh trái kéo thẳng xuống đáy -> Nét 2: Đặt bút phía trên lượn bụng tròn nửa trên bên phải khép vào trục.",
+      "1 (Đặt bút đỉnh trái, ↘ kéo xuống đáy -> ↲ uốn móc nhỏ sang trái) -> 2 (Từ đỉnh trên, ↻ lượn bụng tròn nửa trên bên phải khép vào trục)",
     strokeOrderLowerVi:
-      "Nét 1: Đặt bút ở đỉnh trái, kéo thẳng xuống sâu quá dòng kẻ dưới -> Nét 2: Đưa ngược lên đỉnh, lượn vòng cầu sang phải chạm đáy dòng chữ rồi hất nhẹ nét nối.",
+      "1 (Đặt bút đỉnh trái, ↘ kéo thẳng xuống sâu dưới dòng phụ) -> 2 (↗ đưa ngược lên đỉnh -> ↻ lượn vòm cong phải xuống chạm dòng đáy -> ↳ đá móc nối sang phải)",
     startDotUpper: { x: 38, y: 24 },
     startDotLower: { x: 36, y: 40 },
   },
@@ -380,9 +380,9 @@ export const RUSSIAN_ALPHABET: RussianLetter[] = [
     visualDiffVi:
       "Giữ nguyên khung chữ bán nguyệt giống chữ 'C c' Latinh ở cả chữ in thẳng, chữ in nghiêng sách báo và chữ viết tay.",
     strokeOrderUpperVi:
-      "Nét 1: Đặt bút hơi lệch phải ở đỉnh trên, lượn vòng cung ngược chiều kim đồng hồ xuống đáy rồi hất nhẹ lên.",
+      "1 (Đặt bút trên phải, ↺ lượn vòng cung lớn mở sang phải xuống đáy -> ↗ hất nhẹ lên)",
     strokeOrderLowerVi:
-      "Nét 1: Đặt bút phía trên bên phải, lượn cong xuống chạm dòng dưới và hất nhẹ nét nối phải.",
+      "1 (Đặt bút trên phải, ↺ lượn vòng cung xuống chạm dòng đáy -> ↳ đá móc nối sang phải)",
     startDotUpper: { x: 64, y: 28 },
     startDotLower: { x: 62, y: 42 },
   },
@@ -399,9 +399,9 @@ export const RUSSIAN_ALPHABET: RussianLetter[] = [
     visualDiffVi:
       "Biến dạng kinh điển (dễ đọc nhầm nhất)! Chữ in thẳng 'Т т' giống chữ 'T', nhưng trong sách báo in nghiêng và viết tay, chữ thường 'т' có 3 chân vòm trông giống hệt chữ 'm' Latinh!",
     strokeOrderUpperVi:
-      "Nét 1: Kéo cột trái từ đỉnh xuống đáy -> Nét 2: Kéo cột giữa thẳng xuống -> Nét 3: Kéo cột phải thẳng xuống -> Nét 4: Lượn mái ngang rộng trên đỉnh.",
+      "1 (↘ kéo cột trái xuống đáy -> ↲ móc nhỏ) -> 2 (↘ kéo cột giữa xuống đáy) -> 3 (↘ kéo cột phải xuống đáy -> ↳ nối phải) -> 4 (Từ trên trái ↳ lượn mái ngang rộng trên đỉnh)",
     strokeOrderLowerVi:
-      "Nét 1: Kéo cột 1 từ đỉnh xuống đáy -> Nét 2: Vòng lên đỉnh lượn vòm cột 2 xuống đáy -> Nét 3: Vòng lên đỉnh lượn vòm cột 3 xuống đáy và hất nét nối (giống chữ 'm').",
+      "1 (↘ kéo cột 1 xuống đáy) -> 2 (↗ lên đỉnh -> ↻ lượn vòm cột 2 ↘ xuống đáy) -> 3 (↗ lên đỉnh -> ↻ lượn vòm cột 3 ↘ xuống đáy -> ↳ đá móc nối sang phải)",
     startDotUpper: { x: 26, y: 28 },
     startDotLower: { x: 24, y: 40 },
   },
@@ -418,9 +418,9 @@ export const RUSSIAN_ALPHABET: RussianLetter[] = [
     visualDiffVi:
       "Nhóm dễ nhầm nét: Chữ thường 'у' giống chữ 'y' Latinh, nhưng chữ Hoa 'У' viết tay nằm gọn bên trên dòng kẻ dưới (không kéo khuyết thòng xuống dưới dòng như chữ thường).",
     strokeOrderUpperVi:
-      "Nét 1: Đặt bút đỉnh trái, kéo xuống uốn cong chạm gần đáy rồi đưa lên đỉnh phải -> Nét 2: Từ đỉnh phải kéo thẳng xuống đáy và lượn móc nhẹ sang trái.",
+      "1 (Đặt bút đỉnh trái, ↘ kéo xuống uốn võng -> ↗ hất lên đỉnh phải) -> 2 (Từ đỉnh phải ↘ kéo xuống đáy -> ↲ uốn móc sang trái)",
     strokeOrderLowerVi:
-      "Nét 1: Đặt bút đỉnh trái dòng chữ, lượn võng lên đỉnh phải -> Nét 2: Kéo thẳng xuống sâu dưới dòng kẻ, thắt vòng khuyết trái rồi đưa chéo lên cắt dòng dưới tạo nét nối.",
+      "1 (Đặt bút đỉnh trái, ↘ xuống -> ↺ lượn võng lên đỉnh phải) -> 2 (↘ kéo thẳng xuống sâu dưới dòng phụ -> ↺ lượn vòng khuyết trái dưới dòng -> ↗ hất xiên cắt dòng đáy ↳ nối phải)",
     startDotUpper: { x: 34, y: 26 },
     startDotLower: { x: 34, y: 40 },
   },
@@ -437,9 +437,9 @@ export const RUSSIAN_ALPHABET: RussianLetter[] = [
     visualDiffVi:
       "Giữ nguyên cấu trúc hai vòng tròn đối xứng qua trục thẳng giữa ở cả 3 mặt chữ; khi viết tay hai vòng bầu dục có thể nối liền không nhấc bút.",
     strokeOrderUpperVi:
-      "Nét 1: Viết vòng bầu dục trái -> Nét 2: Kéo trục thẳng đứng từ đỉnh trên xuống đáy -> Nét 3: Lượn tiếp vòng bầu dục phải khép vào trục.",
+      "1 (Đặt bút gần trục giữa, ↺ lượn vòng bầu dục trái khép kín) -> 2 (Từ đỉnh trên ↘ kéo trục thẳng đứng xuống đáy) -> 3 (↻ lượn vòng bầu dục phải khép vào trục)",
     strokeOrderLowerVi:
-      "Nét 1: Viết vòng bầu dục trái ngược chiều kim đồng hồ -> Nét 2: Kéo trục thẳng giữa xuống dưới dòng một chút -> Nét 3: Đưa lên viết vòng bầu dục phải và hất nét nối.",
+      "1 (↺ lượn vòng bầu dục trái khép kín) -> 2 (↘ kéo trục giữa xuống dưới dòng phụ một chút -> ↗ lên đỉnh) -> 3 (↻ lượn vòng bầu dục phải -> ↳ đá móc nối sang phải)",
     startDotUpper: { x: 46, y: 34 },
     startDotLower: { x: 46, y: 42 },
   },
@@ -456,9 +456,9 @@ export const RUSSIAN_ALPHABET: RussianLetter[] = [
     visualDiffVi:
       "Giữ nguyên khung chữ chéo giống 'X x', nhưng trong chữ viết tay chuẩn Nga không phải hai gạch thẳng cắt nhau mà là hai vòng cung 'с' úp lưng chạm nhau ở giữa.",
     strokeOrderUpperVi:
-      "Nét 1: Đặt bút trên trái, lượn vòng cung mở sang trái xuống đáy trái -> Nét 2: Đặt bút trên phải, lượn vòng cung chạm lưng nét 1 ở eo giữa rồi xuống đáy phải.",
+      "1 (Đặt bút trên trái, ↻ lượn vòng cung trái xuống đáy -> ↲ uốn móc trái) -> 2 (Đặt bút trên phải, ↺ lượn vòng cung phải chạm eo giữa xuống đáy phải -> ↳ đá móc nối phải)",
     strokeOrderLowerVi:
-      "Nét 1: Viết nửa vòng cung trái (như 'с' ngược) -> Nét 2: Đặt bút trên phải lượn vòng cung chạm lưng nét 1 và hất nét nối phải.",
+      "1 (Đặt bút trên trái, ↻ lượn nửa vòng cung trái -> ↲ móc nhỏ) -> 2 (Đặt bút trên phải, ↺ lượn vòng cung phải chạm lưng nét 1 -> ↳ đá móc nối sang phải)",
     startDotUpper: { x: 30, y: 28 },
     startDotLower: { x: 30, y: 42 },
   },
@@ -475,9 +475,9 @@ export const RUSSIAN_ALPHABET: RussianLetter[] = [
     visualDiffVi:
       "Nhóm dễ nhầm nét (Ш / Щ / Ц): Viết tay giống chữ 'и' có thêm vòng thắt đuôi nhỏ (петля́) thòng xuống dưới dòng ở chân phải. Cần đếm đủ 2 nét đứng (khác 'щ' có 3 nét đứng).",
     strokeOrderUpperVi:
-      "Nét 1: Viết giống chữ Hoa 'И' -> Nét 2: Ở góc chân phải tạo vòng thắt nhỏ thòng nhẹ xuống dưới dòng rồi hất lên.",
+      "1 (Đặt bút đỉnh trái, ↘ xuống đáy -> ↺ lượn lên đỉnh phải) -> 2 (↘ kéo xuống chân phải -> ↘ thòng xuống dưới dòng phụ, ↺ thắt vòng đuôi nhỏ -> ↗ hất xiên cắt dòng đáy ↳ nối phải)",
     strokeOrderLowerVi:
-      "Nét 1: Đặt bút đỉnh trái kéo xuống vòng lên đỉnh phải -> Nét 2: Kéo xuống chân phải rồi kéo thẳng xuống dưới dòng tạo vòng thắt nhỏ (петля́) hất qua phải.",
+      "1 (Đặt bút đỉnh trái, ↘ xuống đáy -> ↺ lượn lên đỉnh phải) -> 2 (↘ kéo xuống chân phải -> ↘ kéo xuống dưới dòng phụ, ↺ thắt vòng đuôi nhỏ -> ↗ hất xiên cắt dòng đáy ↳ nối phải)",
     startDotUpper: { x: 32, y: 24 },
     startDotLower: { x: 32, y: 40 },
   },
@@ -494,9 +494,9 @@ export const RUSSIAN_ALPHABET: RussianLetter[] = [
     visualDiffVi:
       "Giữ nguyên hình dáng giống số 4 mở trên ở cả 3 mặt chữ, nhưng chữ viết tay uốn tròn võng mềm ở thanh nối trên thay vì góc nhọn vuông.",
     strokeOrderUpperVi:
-      "Nét 1: Đặt bút từ gần đỉnh trái, kéo xuống uốn võng nhẹ lên đỉnh phải -> Nét 2: Từ đỉnh phải kéo thẳng xuống đáy và hất nhẹ nét nối phải.",
+      "1 (Đặt bút gần đỉnh trái, ↘ kéo xuống uốn võng mềm -> ↗ hất lên đỉnh phải) -> 2 (Từ đỉnh phải ↘ kéo thẳng xuống đáy -> ↳ đá móc nối sang phải)",
     strokeOrderLowerVi:
-      "Nét 1: Đặt bút góc trên trái, kéo nhẹ xuống gần giữa thân rồi lượn võng lên đỉnh phải -> Nét 2: Kéo thẳng xuống đáy và hất nhẹ nét nối phải.",
+      "1 (Đặt bút trên trái, ↘ kéo nhẹ -> ↺ lượn võng lên đỉnh phải) -> 2 (↘ kéo thẳng xuống đáy -> ↳ đá móc nối sang phải)",
     startDotUpper: { x: 32, y: 26 },
     startDotLower: { x: 32, y: 42 },
   },
@@ -513,9 +513,9 @@ export const RUSSIAN_ALPHABET: RussianLetter[] = [
     visualDiffVi:
       "Nhóm dễ nhầm nét (Ш / Щ / Т): Có 3 cột đứng nối ở đáy (ngược hoàn toàn với 'т' viết tay nối ở đỉnh). Khi viết ghép cạnh 'и', 'л', 'м' cần giữ đều khoảng cách giữa các chân.",
     strokeOrderUpperVi:
-      "Nét 1: Kéo cột trái xuống đáy vòng lên cột giữa -> Nét 2: Kéo xuống đáy vòng lên cột phải -> Nét 3: Kéo xuống đáy và hất nhẹ nét nối phải.",
+      "1 (↘ kéo cột 1 xuống đáy -> ↺ lượn lên đỉnh 2) -> 2 (↘ kéo cột 2 xuống đáy -> ↺ lượn lên đỉnh 3) -> 3 (↘ kéo cột 3 xuống đáy -> ↳ đá móc nối sang phải)",
     strokeOrderLowerVi:
-      "Nét 1: Kéo cột 1 xuống đáy vòng lên -> Nét 2: Kéo cột 2 xuống đáy vòng lên -> Nét 3: Kéo cột 3 xuống đáy và hất nhẹ nét nối phải.",
+      "1 (↘ kéo cột 1 xuống đáy -> ↺ lượn lên đỉnh 2) -> 2 (↘ kéo cột 2 xuống đáy -> ↺ lượn lên đỉnh 3) -> 3 (↘ kéo cột 3 xuống đáy -> ↳ đá móc nối sang phải)",
     startDotUpper: { x: 24, y: 24 },
     startDotLower: { x: 24, y: 40 },
   },
@@ -532,9 +532,9 @@ export const RUSSIAN_ALPHABET: RussianLetter[] = [
     visualDiffVi:
       "Nhóm dễ nhầm nét (Ш / Щ / Ц): Viết tay giống hệt 'Ш ш' (3 cột đứng nối đáy) nhưng có thêm vòng thắt đuôi nhỏ (петля́) thòng xuống dưới dòng ở chân phải (giống đuôi 'ц').",
     strokeOrderUpperVi:
-      "Nét 1–3: Viết giống hệt chữ Hoa 'Ш' -> Nét 4: Tại chân phải tạo vòng thắt nhỏ thòng nhẹ xuống dưới dòng rồi hất lên.",
+      "1 (↘ kéo cột 1 xuống đáy -> ↺ lên đỉnh 2) -> 2 (↘ kéo cột 2 xuống đáy -> ↺ lên đỉnh 3) -> 3 (↘ kéo cột 3 xuống chân phải -> ↘ thòng xuống dưới dòng phụ, ↺ thắt vòng đuôi nhỏ -> ↗ hất cắt dòng đáy ↳ nối phải)",
     strokeOrderLowerVi:
-      "Nét 1–3: Viết 3 cột đứng nối đáy như 'ш' -> Nét 4: Ở chân cột thứ 3 đưa thẳng xuống dưới dòng tạo vòng thắt nhỏ hất sang phải.",
+      "1 (↘ kéo cột 1 xuống đáy -> ↺ lên đỉnh 2) -> 2 (↘ kéo cột 2 xuống đáy -> ↺ lên đỉnh 3) -> 3 (↘ kéo cột 3 xuống chân phải -> ↘ kéo xuống dưới dòng phụ, ↺ thắt vòng đuôi nhỏ -> ↗ hất cắt dòng đáy ↳ nối phải)",
     startDotUpper: { x: 22, y: 24 },
     startDotLower: { x: 22, y: 40 },
   },
@@ -551,9 +551,9 @@ export const RUSSIAN_ALPHABET: RussianLetter[] = [
     visualDiffVi:
       "Giữ nguyên cấu trúc ở cả 3 mặt chữ: có mũ cong/ngang chìa sang trái ở trên đỉnh (giúp phân biệt rõ với 'ь') và bụng tròn bên phải ở nửa dưới.",
     strokeOrderUpperVi:
-      "Nét 1: Đặt bút trên trái lượn nét mũ ngắn vào đỉnh trục -> Nét 2: Kéo thẳng xuống đáy rồi lượn vòng bụng tròn khép kín ở nửa dưới bên phải.",
+      "1 (Đặt bút trên trái, ↳ lượn mũ ngang ngắn vào đỉnh trục -> ↘ kéo xuống đáy) -> 2 (↺ lượn vòng bụng tròn khép kín nửa dưới bên phải)",
     strokeOrderLowerVi:
-      "Nét 1: Đặt bút trên trái tạo nét cong mũ nhỏ rồi kéo thẳng xuống đáy -> Nét 2: Lượn vòng bụng tròn nhỏ ở nửa dưới bên phải khép vào thân.",
+      "1 (Đặt bút trên trái, ↳ uốn nét mũ nhỏ vào đỉnh -> ↘ kéo thẳng xuống đáy) -> 2 (↺ lượn vòng bụng tròn nửa dưới bên phải khép vào thân)",
     startDotUpper: { x: 28, y: 26 },
     startDotLower: { x: 28, y: 42 },
   },
@@ -570,9 +570,9 @@ export const RUSSIAN_ALPHABET: RussianLetter[] = [
     visualDiffVi:
       "Giữ nguyên cấu trúc ghép giữa 'ь' bên trái và cột thẳng đứng bên phải. Khi viết tay nối liền từ bụng tròn của 'ь' sang đỉnh cột phải (tránh nhầm thành 'ь + и').",
     strokeOrderUpperVi:
-      "Nét 1: Viết phần 'Ь' bên trái rồi hất nét nối lên đỉnh cột phải -> Nét 2: Kéo cột phải từ đỉnh xuống đáy và hất nét nối.",
+      "1 (Đặt bút đỉnh trái, ↘ kéo xuống đáy -> ↺ lượn bụng tròn khép vào thân -> ↗ hất lên đỉnh cột phải) -> 2 (↘ kéo cột phải xuống đáy -> ↳ đá móc nối sang phải)",
     strokeOrderLowerVi:
-      "Nét 1: Kéo cột trái xuống đáy, lượn vòng bụng tròn khép vào thân rồi hất nhẹ lên đỉnh cột phải -> Nét 2: Kéo cột phải thẳng xuống đáy và hất nét nối.",
+      "1 (Đặt bút đỉnh trái, ↘ xuống đáy -> ↺ lượn bụng tròn khép vào thân -> ↗ hất nối lên đỉnh cột phải) -> 2 (↘ kéo cột phải xuống đáy -> ↳ đá móc nối sang phải)",
     startDotUpper: { x: 28, y: 24 },
     startDotLower: { x: 28, y: 40 },
   },
@@ -589,9 +589,9 @@ export const RUSSIAN_ALPHABET: RussianLetter[] = [
     visualDiffVi:
       "Giữ nguyên cấu trúc 1 cột đứng kèm vòng bụng tròn nhỏ ở nửa dưới bên phải (không có mũ trái như 'ъ') ở cả 3 mặt chữ.",
     strokeOrderUpperVi:
-      "Nét 1: Đặt bút từ đỉnh trên kéo thẳng xuống đáy -> Nét 2: Lượn vòng bụng tròn nhỏ ở nửa dưới bên phải khép vào trục.",
+      "1 (Đặt bút đỉnh trên, ↘ kéo thẳng xuống đáy) -> 2 (↺ lượn vòng bụng tròn nửa dưới bên phải khép vào trục)",
     strokeOrderLowerVi:
-      "Nét 1: Đặt bút đỉnh trái kéo thẳng xuống đáy -> Nét 2: Lượn vòng bụng tròn khép kín ở nửa dưới bên phải.",
+      "1 (Đặt bút đỉnh trái, ↘ kéo thẳng xuống đáy) -> 2 (↺ lượn vòng bụng tròn nửa dưới bên phải khép kín -> ↳ hất nhẹ nét nối sang phải)",
     startDotUpper: { x: 38, y: 24 },
     startDotLower: { x: 38, y: 40 },
   },
@@ -608,9 +608,9 @@ export const RUSSIAN_ALPHABET: RussianLetter[] = [
     visualDiffVi:
       "Giữ nguyên khung chữ bán nguyệt mở sang trái kèm thanh ngang chính giữa (đối xứng ngược với 'С с' / 'Е е') trên cả chữ in thẳng, in nghiêng và viết tay.",
     strokeOrderUpperVi:
-      "Nét 1: Đặt bút phía trên bên trái, lượn vòng cung lớn mở sang trái (xuôi chiều kim đồng hồ) -> Nét 2: Đặt thanh ngang ở chính giữa thân.",
+      "1 (Đặt bút trên trái, ↻ lượn vòng cung lớn mở sang trái -> ↲ uốn móc sang trái) -> 2 (Từ eo giữa, ↳ đặt thanh ngang ngắn nối vào bụng cong)",
     strokeOrderLowerVi:
-      "Nét 1: Lượn vòng cung nhỏ mở sang trái xuôi chiều kim đồng hồ -> Nét 2: Đặt nét ngang ngắn ở chính giữa chạm vào bụng cong.",
+      "1 (Đặt bút trên trái, ↻ lượn vòng cung nhỏ mở sang trái -> ↲ uốn cong đáy) -> 2 (↳ đặt nét ngang ngắn ở giữa chạm bụng cong)",
     startDotUpper: { x: 36, y: 28 },
     startDotLower: { x: 36, y: 42 },
   },
@@ -627,9 +627,9 @@ export const RUSSIAN_ALPHABET: RussianLetter[] = [
     visualDiffVi:
       "Giữ nguyên cấu trúc cột trái + thanh nối giữa + vòng bầu dục bên phải ở cả 3 mặt chữ. Khi viết tay nối liền thanh giữa lên vòng bầu dục không nhấc bút.",
     strokeOrderUpperVi:
-      "Nét 1: Kéo cột trái từ đỉnh xuống đáy -> Nét 2: Đưa ngang từ giữa cột sang phải -> Nét 3: Lượn vòng bầu dục lớn bên phải khép kín.",
+      "1 (Đặt bút đỉnh trái, ↘ kéo xuống đáy) -> 2 (↗ đưa lên giữa cột -> ↳ nối ngang sang phải) -> 3 (↺ lượn vòng bầu dục lớn bên phải khép kín)",
     strokeOrderLowerVi:
-      "Nét 1: Kéo cột trái từ đỉnh xuống đáy -> Nét 2: Đưa lên giữa cột lượn ngang sang phải -> Nét 3: Viết liền vòng bầu dục bên phải khép kín.",
+      "1 (Đặt bút đỉnh trái, ↘ kéo xuống đáy) -> 2 (↗ lên giữa cột -> ↳ nối ngang sang phải) -> 3 (↺ lượn bầu dục bên phải khép kín -> ↳ đá móc nối sang phải)",
     startDotUpper: { x: 26, y: 24 },
     startDotLower: { x: 26, y: 40 },
   },
@@ -646,9 +646,9 @@ export const RUSSIAN_ALPHABET: RussianLetter[] = [
     visualDiffVi:
       "Nhóm có nét móc đầu bắt buộc! Chữ in thẳng có nét xiên trái (như chữ R lật ngược), nhưng khi viết tay bắt buộc khởi đầu bằng nét móc tròn nhỏ ở chân trái (chung quy tắc với 'л', 'м').",
     strokeOrderUpperVi:
-      "Nét 1: Đặt bút ở chân trái, lượn móc tròn nhỏ đưa lên đỉnh -> Nét 2: Lượn vòng bụng tròn bên trái khép lên đỉnh -> Nét 3: Kéo thẳng chân phải xuống đáy và hất nét nối.",
+      "1 (Đặt bút chân trái, ↺ lượn móc mở đầu -> ↗ kéo lên đỉnh) -> 2 (↺ lượn vòng bụng tròn trên trái khép lên đỉnh) -> 3 (↘ kéo thẳng chân phải xuống đáy -> ↳ đá móc nối sang phải)",
     strokeOrderLowerVi:
-      "Nét 1: Đặt bút ở góc dưới trái (nối dưới bắt buộc), lượn móc nhỏ lên đỉnh -> Nét 2: Lượn vòng tròn nhỏ ở nửa trên bên trái khép lên đỉnh -> Nét 3: Kéo thẳng chân phải xuống đáy và hất nét nối.",
+      "1 (Đặt bút chân trái, ↺ lượn móc mở đầu -> ↗ kéo lên đỉnh dòng) -> 2 (↺ lượn vòng tròn nhỏ nửa trên trái khép lên đỉnh) -> 3 (↘ kéo chân phải xuống đáy -> ↳ đá móc nối sang phải)",
     startDotUpper: { x: 24, y: 72 },
     startDotLower: { x: 26, y: 70 },
   },
