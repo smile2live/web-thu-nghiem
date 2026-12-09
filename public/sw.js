@@ -1,4 +1,4 @@
-const CACHE_NAME = "poraru-pwa-v9";
+const CACHE_NAME = "poraru-pwa-v10";
 
 const PRECACHE_URLS = [
   "/",
@@ -8,6 +8,8 @@ const PRECACHE_URLS = [
   "/apple-touch-icon.png",
   "/icon.svg",
   "/favicon.ico",
+  "/fonts/MarckScript-Cyrillic.woff2",
+  "/fonts/MarckScript-Latin.woff2",
 ];
 
 self.addEventListener("install", (event) => {

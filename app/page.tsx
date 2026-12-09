@@ -10,6 +10,10 @@ import {
 } from "react";
 import { CheckIcon, SpeakerIcon } from "@/components/Icons";
 import {
+  CyrillicScriptHandbook,
+  CyrillicScriptShowcase,
+} from "@/components/CyrillicScriptShowcase";
+import {
   DashboardOverview,
   SmartReviewAction,
 } from "@/components/DashboardOverview";
@@ -750,6 +754,13 @@ export default function Home() {
               </div>
             </div>
 
+            {/* 3-Script Comparison & 65° Propisi Showcase */}
+            <CyrillicScriptShowcase
+              letter={selectedLetter}
+              onSpeakSampleWord={speakRussianText}
+              speakingKey={speakingKey}
+            />
+
             {/* 33 Letter Grid */}
             {filteredLetters.length === 0 ? (
               <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400">
@@ -797,11 +808,17 @@ export default function Home() {
                           </span>
                         </div>
 
-                        <div className="pointer-events-none my-4 flex items-baseline justify-center gap-2">
+                        <div className="pointer-events-none my-3.5 flex items-baseline justify-center gap-2">
                           <span className="text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
                             {item.upper}
                           </span>
                           <span className="text-3xl font-medium text-slate-500 dark:text-slate-400">
+                            {item.lower}
+                          </span>
+                          <span
+                            className="font-handwriting pl-1 text-2xl text-indigo-600/80 dark:text-indigo-400/80"
+                            aria-hidden="true"
+                          >
                             {item.lower}
                           </span>
                         </div>
@@ -850,6 +867,9 @@ export default function Home() {
                 })}
               </div>
             )}
+
+            {/* Script Comparison & Calligraphy Handbook */}
+            <CyrillicScriptHandbook />
           </main>
         )}
 
